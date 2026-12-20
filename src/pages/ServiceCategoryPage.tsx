@@ -58,7 +58,9 @@ export function ServiceCategoryPage() {
                   {track.note && <p className="practice-meta">{track.note}</p>}
                   <h3 className="practice-title">{track.title}</h3>
                   <p className="practice-body">{track.body}</p>
-                  <p className="practice-price">{formatPrice(track.price)}</p>
+                  {track.price.type === 'fixed' && track.price.amount != null && (
+                    <p className="practice-price">{formatPrice(track.price)}</p>
+                  )}
                 </div>
                 {track.photo && (
                   <Cinemagraph className="practice-photo" src={track.photo} clip={clipFor(track.photo)} alt={track.photoAlt} />
