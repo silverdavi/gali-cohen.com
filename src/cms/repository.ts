@@ -83,6 +83,11 @@ export type RawWorkshop = RawPrice & {
   priceLabelHe?: string;
   /** Shown instead of a signup button, e.g. walk-in arrival. */
   registrationHe?: string;
+  /** WhatsApp group invite shown on the workshop page. */
+  groupUrl?: string;
+  /** Vertical promo clip shown on the workshop page. */
+  promoVideo?: string;
+  promoPoster?: string;
   /** Also show a homepage card when the teaser limit would otherwise skip it. */
   showOnHome?: boolean;
   /** Listed under סדנאות קרובות instead of the featured next-workshop slot. */

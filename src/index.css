@@ -1671,6 +1671,29 @@ video.band-photo { display: block; }
   align-items: flex-start;
   gap: var(--s-3);
 }
+.workshop-group-btn {
+  display: inline-flex;
+  margin-top: var(--s-3);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+.workshop-promo {
+  margin-top: var(--s-7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.workshop-promo .workshop-subhead { align-self: stretch; }
+.workshop-promo-video {
+  display: block;
+  width: min(100%, 340px);
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  background: var(--ink);
+  box-shadow: 0 18px 40px -24px rgba(58, 42, 34, 0.55);
+  object-fit: cover;
+}
 .workshop-registration {
   margin: 0;
   max-width: 42ch;

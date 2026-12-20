@@ -17,9 +17,16 @@ import { NotFoundPage } from './NotFoundPage';
 function withBreaks(lines: string[]) {
   return lines.map((line, m) => (
     <span key={m}>
-      {line}
+      {isolateTimeRanges(line)}
       {m < lines.length - 1 && <br />}
     </span>
+  ));
+}
+
+// A bare "20:00-23:00" inside Hebrew flips to "23:00-20:00". Keep the range LTR.
+function isolateTimeRanges(line: string) {
+  return line.split(/(\d{1,2}:\d{2}-\d{1,2}:\d{2})/g).map((part, i) => (
+    /^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(part) ? <span key={i} dir="ltr">{part}</span> : part
   ));
 }
 
@@ -174,6 +181,11 @@ export function WorkshopPage() {
           {canSignUp && (
             <div className="workshop-signup">
               {w.registration && <p className="workshop-registration">{w.registration}</p>}
+              {w.groupUrl && (
+                <a className="btn btn-primary workshop-group-btn" href={w.groupUrl} target="_blank" rel="noopener noreferrer">
+                  הצטרפות לקבוצת הווטסאפ של אקסטטיקקאו
+                </a>
+              )}
               {w.hasSignupLink ? (
                 <a
                   className="workshop-teaser-cta"
@@ -204,6 +216,21 @@ export function WorkshopPage() {
           ))}
 
         {w.feedback && <FeedbackPhotos feedback={w.feedback} />}
+
+        {w.promoVideo && (
+          <div className="workshop-promo">
+            <h2 className="workshop-subhead">הצצה לערב אקסטטיקקאו</h2>
+            <video
+              className="workshop-promo-video"
+              controls
+              playsInline
+              preload="metadata"
+              poster={w.promoPoster || undefined}
+            >
+              <source src={w.promoVideo} type="video/mp4" />
+            </video>
+          </div>
+        )}
 
         {w.gallery.length > 0 && (
           <div className="workshop-gallery">
