@@ -137,6 +137,7 @@ export function mapWorkshop(w: RawWorkshop): Workshop {
     categorySlug: w.categorySlug ?? '',
     signupHref: checkout(w.signupUrl),
     hasSignupLink: Boolean(w.signupUrl && w.signupUrl.trim()),
+    signupText: w.signupTextHe?.trim() ?? '',
     price: mapPrice(w),
     capacity: w.capacity ?? '',
     status: w.status,

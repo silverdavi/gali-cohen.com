@@ -70,6 +70,7 @@ items:
     gallery: []
     categorySlug: workshops-format
     signupUrl: ''
+    signupTextHe: היי גלי, מתעניינים בסדנת מיינדפול-דאנס לזוגות ונשמח לפרטים
     priceType: fixed
     price: 250
     currency: ILS
@@ -119,6 +120,7 @@ items:
     gallery: []
     categorySlug: workshops-format
     signupUrl: ''
+    signupTextHe: היי גלי, מתעניינים בסדנת הטנטרה הפרטית לזוגות ונשמח לפרטים
     priceType: fixed
     price: 700
     currency: ILS
@@ -199,6 +201,7 @@ items:
     gallery: []
     categorySlug: ''
     signupUrl: https://wa.me/972549431396
+    signupTextHe: היי גלי, מתעניינת בסדנת מדיטציית קונדליני ואשמח לפרטים
     priceType: contact
     price: null
     currency: ILS

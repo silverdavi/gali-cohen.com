@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import { Cinemagraph } from '../components/Cinemagraph';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { WorkshopSignupModal } from '../components/WorkshopSignupModal';
 import { getWorkshopBySlug, getRelatedWorkshops, formatWorkshopPrice, workshopShareMeta } from '../cms/queries';
 import { content } from '../content';
 import { clipFor } from '../clips';
@@ -117,7 +116,6 @@ const STATUS_NOTE: Record<string, string> = {
 export function WorkshopPage() {
   const { slug } = useParams<{ slug: string }>();
   const w = slug ? getWorkshopBySlug(slug) : undefined;
-  const [signingUp, setSigningUp] = useState(false);
 
   const share = w ? workshopShareMeta(w) : undefined;
   useDocumentMeta(share ? share.title : 'הדף לא נמצא', share?.description);
@@ -200,25 +198,19 @@ export function WorkshopPage() {
                   הצטרפות לקבוצת הווטסאפ של אקסטטיקקאו
                 </a>
               )}
-              {w.hasSignupLink ? (
+              {!w.registration && (
                 <a
-                  className="workshop-teaser-cta"
-                  href={/wa\.me|whatsapp/i.test(w.signupHref) ? workshopWhatsappHref(w) : w.signupHref}
+                  className="btn btn-primary workshop-cta"
+                  href={/wa\.me|whatsapp/i.test(w.signupHref) || !w.hasSignupLink ? workshopWhatsappHref(w) : w.signupHref}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   לפרטים והרשמה
                 </a>
-              ) : !w.registration ? (
-                <button type="button" className="btn btn-primary workshop-cta" onClick={() => setSigningUp(true)}>
-                  לפרטים והרשמה
-                </button>
-              ) : null}
+              )}
             </div>
           )}
         </div>
-
-        {signingUp && !w.registration && <WorkshopSignupModal workshop={w} onClose={() => setSigningUp(false)} />}
 
         {content.wordsSection.items
           .filter((item) => item.workshopSlug === w.slug)
