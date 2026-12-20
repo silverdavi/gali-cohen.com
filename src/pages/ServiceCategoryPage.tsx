@@ -28,7 +28,7 @@ export function ServiceCategoryPage() {
         label={content.nav.services}
         title={category.title}
         as="h1"
-        sub={(
+        sub={category.slug === 'individual-guidance-women' ? undefined : (
           <LinkedPhrase
             text={category.shortDesc}
             phrase={category.shortDescLinkPhrase}
