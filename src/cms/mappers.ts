@@ -45,11 +45,15 @@ export function mapPrice(p: RawPrice): Price {
   };
 }
 
-const UNIT_LABEL: Record<string, string> = { session: 'למפגש', person: 'לאדם', package: 'לחבילה' };
+const UNIT_LABEL: Record<string, string> = { session: 'למפגש', person: 'לאדם', package: 'לחבילה', 'ten-sessions': 'ל-10 מפגשים' };
 /** The one place a price becomes a display string — the CMS field itself is never pre-formatted. */
 export function formatPrice(price: Price): string {
   if (price.type === 'contact' || price.amount == null) return 'לפרטים ומחיר - צרו קשר';
   const unit = price.unit ? (UNIT_LABEL[price.unit] ?? price.unit) : '';
+  if (price.unit === 'ten-sessions') {
+    const amount = price.amount.toLocaleString('en-US');
+    return unit ? `${amount} ₪ · ${unit}` : `${amount} ₪`;
+  }
   return unit ? `₪${price.amount} · ${unit}` : `₪${price.amount}`;
 }
 
