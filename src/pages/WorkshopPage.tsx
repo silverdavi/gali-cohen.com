@@ -174,6 +174,11 @@ export function WorkshopPage() {
           {canSignUp && (
             <div className="workshop-signup">
               {w.registration && <p className="workshop-registration">{w.registration}</p>}
+              {w.groupUrl && (
+                <a className="btn btn-primary workshop-group-btn" href={w.groupUrl} target="_blank" rel="noopener noreferrer">
+                  הצטרפות לקבוצת הווטסאפ של אקסטטיקקאו
+                </a>
+              )}
               {w.hasSignupLink ? (
                 <a
                   className="workshop-teaser-cta"
@@ -204,6 +209,21 @@ export function WorkshopPage() {
           ))}
 
         {w.feedback && <FeedbackPhotos feedback={w.feedback} />}
+
+        {w.promoVideo && (
+          <div className="workshop-promo">
+            <h2 className="workshop-subhead">הצצה לערב אקסטטיקקאו</h2>
+            <video
+              className="workshop-promo-video"
+              controls
+              playsInline
+              preload="metadata"
+              poster={w.promoPoster || undefined}
+            >
+              <source src={w.promoVideo} type="video/mp4" />
+            </video>
+          </div>
+        )}
 
         {w.gallery.length > 0 && (
           <div className="workshop-gallery">

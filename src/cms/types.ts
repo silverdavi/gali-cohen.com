@@ -76,6 +76,11 @@ export type Workshop = {
   priceLabel: string;
   /** Registration sentence. Replaces the signup button unless a real signup link is set too. */
   registration: string;
+  /** WhatsApp group invite. Empty when the workshop has none. */
+  groupUrl: string;
+  /** Vertical promo clip. Empty when the workshop has none. */
+  promoVideo: string;
+  promoPoster: string;
   /** Keep a card on the homepage even when the teaser limit would leave it out. */
   showOnHome: boolean;
   /** Listed in סדנאות קרובות, not in the featured next-workshop slot. */
