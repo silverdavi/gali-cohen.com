@@ -6,7 +6,7 @@ import { content, site } from '../content';
 import { getHomepageConfig, getUpcomingWorkshops } from '../cms/queries';
 
 // Trimmed to what a visitor needs in a few seconds: who she is, who it's for,
-// what she offers, where to go next — the old kicker/romanized-name/role/lead
+// what she offers, where to go next - the old kicker/romanized-name/role/lead
 // stack duplicated the same identity three times over. The fuller bio moved
 // to /about.
 //
@@ -14,7 +14,7 @@ import { getHomepageConfig, getUpcomingWorkshops } from '../cms/queries';
 // (glows, gradients); everything else sits inside the constrained/centered
 // .hero-container. Column order (portrait right, copy left) is set explicitly
 // in CSS via .hero-container's own `direction: ltr` (see index.css) rather
-// than left to RTL's natural column-reversal — the DOM order below (copy
+// than left to RTL's natural column-reversal - the DOM order below (copy
 // first, portrait second) is the reading/tab order and is intentionally NOT
 // the same as the visual left-to-right order.
 export function Hero() {

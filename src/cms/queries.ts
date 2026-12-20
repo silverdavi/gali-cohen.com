@@ -1,5 +1,5 @@
 // The one module components (and the static-generation script) import
-// content from. Pure functions, no React import — so both callers get
+// content from. Pure functions, no React import - so both callers get
 // identical slug/sort/filter behavior and it never drifts between them.
 import { content } from '../content';
 import { servicesRaw, workshopsRaw, podcastRaw, videosRaw, blogRaw, storeRaw } from './repository';
@@ -64,7 +64,7 @@ function todayInIsrael(): string {
 }
 
 /** An upcoming/sold-out workshop whose calendar date is already over is no
- *  longer listed. Today still counts — the event may be later this evening.
+ *  longer listed. Today still counts - the event may be later this evening.
  *  A missing or non-ISO date is left visible rather than dropped silently. */
 function isOnOrAfterToday(iso: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return true;
@@ -154,7 +154,7 @@ export const getPastWorkshops = (): Workshop[] =>
 export const getWorkshopBySlug = (slug: string): Workshop | undefined => workshopsBySlug.get(slug);
 
 /** other publicly-visible workshops sharing a category, for the detail page's
-    "related workshops" module — not CMS-authored, computed at read time. */
+    "related workshops" module - not CMS-authored, computed at read time. */
 export const getRelatedWorkshops = (workshop: Workshop, limit = 3): Workshop[] =>
   getUpcomingWorkshops()
     .filter((w) => w.slug !== workshop.slug && w.categorySlug && w.categorySlug === workshop.categorySlug)

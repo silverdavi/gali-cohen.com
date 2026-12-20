@@ -1,5 +1,5 @@
 // Multilingual content loader. All copy lives in per-language YAML files
-// (en.yaml / he.yaml) — never hardcoded in components. English is the dev
+// (en.yaml / he.yaml) - never hardcoded in components. English is the dev
 // language for now; flip DEFAULT_LANG to 'he' when the Hebrew copy is real.
 import en from './en.yaml';
 import he from './he.yaml';
@@ -20,7 +20,7 @@ export type Site = {
 export const site = siteFile as Site;
 
 // The three static legal pages (accessibility statement, privacy policy,
-// terms of use) — Hebrew-only, like site.yaml, edited from the CMS.
+// terms of use) - Hebrew-only, like site.yaml, edited from the CMS.
 export type LegalPage = { title: string; updated: string; body: string };
 export type Legal = { accessibility: LegalPage; privacy: LegalPage; terms: LegalPage };
 export const legal = legalFile as Legal;

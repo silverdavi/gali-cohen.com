@@ -2,7 +2,7 @@ import { Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
 import { content, site } from '../content';
 
-// "Link to all my social" — renders every social link with a non-empty URL.
+// "Link to all my social" - renders every social link with a non-empty URL.
 // Editable as a list in the CMS (site.yaml → socials); empty rows stay hidden.
 export function Social() {
   const { socialSection } = content;

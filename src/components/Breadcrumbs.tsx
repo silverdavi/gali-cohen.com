@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export type Crumb = { label: string; path?: string };
 
-// A quiet trail above every page's title — "בית / <hub> / <entity>" — using
+// A quiet trail above every page's title - "בית / <hub> / <entity>" - using
 // real routes for the middle links, never inventing a path that doesn't
 // exist. Home is never passed in explicitly; every caller's `items` start
 // after it. Rendered per-page (like useDocumentMeta) rather than centrally

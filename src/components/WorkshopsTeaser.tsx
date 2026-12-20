@@ -7,7 +7,7 @@ import { clipFor } from '../clips';
 import { formatTimeRange } from '../lib/formatDate';
 import { workshopWhatsappHref } from '../lib/workshopWhatsapp';
 
-// Home teaser: image + name + date + CTA only, per the brief — no description,
+// Home teaser: image + name + date + CTA only, per the brief - no description,
 // no price. Full details live on /workshops/<slug>.
 export function WorkshopsTeaser({ limit }: { limit?: number }) {
   const upcoming = getHomepageWorkshops(limit);

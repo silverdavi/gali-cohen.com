@@ -1,10 +1,10 @@
-// Pure raw -> domain mapping functions, one per entity. No React import here —
+// Pure raw -> domain mapping functions, one per entity. No React import here -
 // `queries.ts` (also pure) and the Node static-generation script both need to
 // call these identically, so nothing here may depend on a browser/DOM global.
 //
 // Every *He field is used directly now (no bilingual t() picker): the site has
 // no language switcher, `lang` was always hardcoded to 'he', and the old *En
-// fields were already stale/mismatched with their Hebrew counterparts — so
+// fields were already stale/mismatched with their Hebrew counterparts - so
 // this redesign drops them from the content files entirely rather than
 // migrating copy that was already wrong.
 import { site } from '../content';
@@ -46,7 +46,7 @@ export function mapPrice(p: RawPrice): Price {
 }
 
 const UNIT_LABEL: Record<string, string> = { session: 'למפגש', person: 'לאדם', package: 'לחבילה', 'ten-sessions': 'ל-10 מפגשים' };
-/** The one place a price becomes a display string — the CMS field itself is never pre-formatted. */
+/** The one place a price becomes a display string - the CMS field itself is never pre-formatted. */
 export function formatPrice(price: Price): string {
   if (price.type === 'contact' || price.amount == null) return 'לפרטים ומחיר - צרו קשר';
   const unit = price.unit ? (UNIT_LABEL[price.unit] ?? price.unit) : '';
@@ -57,7 +57,7 @@ export function formatPrice(price: Price): string {
   return unit ? `₪${price.amount} · ${unit}` : `₪${price.amount}`;
 }
 
-/** Store products aren't a Price (no priceType/unit — always a flat number, optionally on sale). */
+/** Store products aren't a Price (no priceType/unit - always a flat number, optionally on sale). */
 export function formatProductPrice(price: number, salePrice: number | null): { current: string; original: string | null } {
   if (salePrice != null && salePrice < price) {
     return { current: `₪${salePrice}`, original: `₪${price}` };

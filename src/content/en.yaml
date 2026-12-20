@@ -1,8 +1,8 @@
-# gali-cohen — English content. PLACEHOLDER copy; swap with Gali's real words.
+# gali-cohen - English content. PLACEHOLDER copy; swap with Gali's real words.
 meta:
-  title: Gali Geula Cohen — Breath, Movement, Presence
+  title: Gali Geula Cohen - Breath, Movement, Presence
   description: >-
-    Gali Geula Cohen — holistic and emotional therapist in Tel Aviv.
+    Gali Geula Cohen - holistic and emotional therapist in Tel Aviv.
     Breathwork, movement, meditation circles, and couples journeys.
 
 nav:
@@ -28,7 +28,7 @@ profile:
   kicker: Breath · Movement · Presence
   role: Holistic & emotional therapist · Yoga teacher · Tel Aviv
   lead: >-
-    I hold space for people finding their way back to the body — through
+    I hold space for people finding their way back to the body - through
     breath, movement, and honest attention.
 
 hero:
@@ -51,7 +51,7 @@ circle:
   label: Together
   title: The circle
   body: >-
-    Most of my group work happens in a circle. Not a metaphor — an actual
+    Most of my group work happens in a circle. Not a metaphor - an actual
     circle of people, sitting or moving, where nobody is in front and nobody
     is behind. Things said in a circle land differently.
   caption: Women’s circles · movement journeys · holiday gatherings
@@ -69,7 +69,7 @@ aboutSection:
   photoAlt: A portrait of Gali smiling, white bougainvillea behind her
   paragraphs:
     - >-
-      I came to this work the long way — through psychology and sociology at
+      I came to this work the long way - through psychology and sociology at
       university, through years of teaching yoga and training bodies, and
       through my own winding road back to mine.
     - >-
@@ -90,13 +90,13 @@ storySection:
   label: The talk
   title: Body, Faith & Redemption
   lead: >-
-    Gali Geula’s personal story — from an ultra-orthodox girl who never quite
+    Gali Geula’s personal story - from an ultra-orthodox girl who never quite
     fit, searching for her place in the world, to finding God in the most
     unexpected places.
   paragraphs:
     - >-
       A life that moves through travels across the world, meditation, stripping,
-      tantra and psychedelics — through darkness, searching, stubbornness and
+      tantra and psychedelics - through darkness, searching, stubbornness and
       despair, and also through a great deal of light: angels along the way,
       revelation, faith and hope.
     - >-
@@ -106,7 +106,7 @@ storySection:
   meta: About two hours · by invitation
   photos:
     - src: /photos/story-1.webp
-      alt: Gali holding a protest sign — “the stigma kills”
+      alt: Gali holding a protest sign - “the stigma kills”
     - src: /photos/story-2.webp
       alt: Gali performing on stage under stage lights
     - src: /photos/story-3.webp
@@ -172,13 +172,13 @@ astro:
   label: Under the same sky
   title: Where the sky is tonight
   sub: >-
-    A small ritual of looking up. Where the sun and moon stand right now —
+    A small ritual of looking up. Where the sun and moon stand right now -
     and the constellation you were born beneath.
   sunLabel: The sun is in
   moonLabel: The moon
   litWord: lit
   findTitle: Find your sign
-  findSub: Enter the day you were born — the year doesn’t matter here.
+  findSub: Enter the day you were born - the year doesn’t matter here.
   monthLabel: Month
   dayLabel: Day
   reveal: Reveal
@@ -197,7 +197,7 @@ astro:
 contact:
   line: Come as you are.
   sub: >-
-    Write me and we’ll find the door that fits — a session, a circle, or just
+    Write me and we’ll find the door that fits - a session, a circle, or just
     a conversation.
   whatsapp: WhatsApp
   instagram: Instagram

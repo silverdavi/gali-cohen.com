@@ -3,7 +3,7 @@ import { Breadcrumbs } from './Breadcrumbs';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 // The three static legal documents (accessibility statement, privacy policy,
-// terms of use) — rendered inside SiteLayout like every other page now.
+// terms of use) - rendered inside SiteLayout like every other page now.
 export function LegalPage({ page }: { page: LegalPageContent }) {
   useDocumentMeta(`${page.title} · גלי גאולה כהן`);
   return (

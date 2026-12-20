@@ -3,18 +3,18 @@
 # LIVE LOGIN (no server, no OAuth app):
 #   Open https://galigeula.com/admin, click "Sign In with Token", follow the
 #   link to GitHub (scopes are pre-selected), generate a token, paste it back.
-#   The browser remembers it — that token is effectively the password.
+#   The browser remembers it - that token is effectively the password.
 #   The GitHub account must have write access to the repo. See CMS-SETUP.md.
 #
-# LOCAL EDITING (no login, no proxy — Chromium browser):
+# LOCAL EDITING (no login, no proxy - Chromium browser):
 #   npm run dev, open http://localhost:5173/admin/, click "Work with Local
 #   Repository" and pick the repo folder.
 #
 # Publishing here commits straight to `main` (see backend.branch below), which
 # automatically triggers the GitHub Actions workflow that builds and deploys
-# the site — publish and the live site updates on its own, nothing else to do.
+# the site - publish and the live site updates on its own, nothing else to do.
 #
-# The whole site is Hebrew, so every field below is Hebrew only — no English.
+# The whole site is Hebrew, so every field below is Hebrew only - no English.
 
 backend:
   name: github
@@ -44,9 +44,9 @@ singletons:
         name: categories
         widget: list
         summary: "{{fields.titleHe}}"
-        hint: "שלוש קטגוריות קבועות (ליווי אישי לנשים / ליווי זוגי / סדנאות) — אין להוסיף או להסיר קטגוריה, רק לערוך את התוכן והמסלולים בתוכה."
+        hint: "שלוש קטגוריות קבועות (ליווי אישי לנשים / ליווי זוגי / סדנאות) - אין להוסיף או להסיר קטגוריה, רק לערוך את התוכן והמסלולים בתוכה."
         fields:
-          - { label: "מזהה (slug) — לא לשנות, קובע את כתובת הדף", name: slug, widget: string }
+          - { label: "מזהה (slug) - לא לשנות, קובע את כתובת הדף", name: slug, widget: string }
           - { label: "שם הקטגוריה", name: titleHe, widget: string }
           - { label: "תיאור קצר (מוצג בכרטיס ובראש הדף)", name: shortDescHe, widget: text }
           - { label: "מילה בתיאור שהופכת לקישור (אופציונלי)", name: shortDescLinkPhrase, widget: string, required: false }
@@ -70,7 +70,7 @@ singletons:
                 options:
                   - { label: "מחיר קבוע", value: fixed }
                   - { label: "לפי פנייה (ללא מחיר מוצג)", value: contact }
-              - { label: "מחיר (₪, מספר בלבד — רק אם 'סוג מחיר' הוא מחיר קבוע)", name: price, widget: number, required: false, value_type: int }
+              - { label: "מחיר (₪, מספר בלבד - רק אם 'סוג מחיר' הוא מחיר קבוע)", name: price, widget: number, required: false, value_type: int }
               - label: "יחידת המחיר"
                 name: priceUnit
                 widget: select
@@ -80,9 +80,9 @@ singletons:
                   - { label: "לאדם", value: person }
                   - { label: "לחבילה", value: package }
                   - { label: "ל-10 מפגשים", value: ten-sessions }
-              - { label: "תמונה (אופציונלי — ריק = תמונת הקטגוריה)", name: photo, widget: image, required: false }
+              - { label: "תמונה (אופציונלי - ריק = תמונת הקטגוריה)", name: photo, widget: image, required: false }
               - { label: "תיאור התמונה (לנגישות)", name: photoAltHe, widget: string, required: false }
-          - label: "התהליך — שלבים (אופציונלי)"
+          - label: "התהליך - שלבים (אופציונלי)"
             name: processSteps
             widget: list
             required: false
@@ -107,21 +107,21 @@ singletons:
           - { label: "כותרת משנה", name: subHe, widget: string, required: false }
           - { label: "תווית כפתור", name: ctaHe, widget: string }
       - { label: "כותרת סדנאות קרובות", name: upcomingTitleHe, widget: string, required: false, hint: "הכותרת של סדנאות חד-פעמיות שסומנו להופיע שם." }
-      - { label: "קישור לקבוצת ווטסאפ לעדכונים", name: groupUrl, widget: string, required: false, hint: "אם ריק — הכפתור לא יוצג." }
+      - { label: "קישור לקבוצת ווטסאפ לעדכונים", name: groupUrl, widget: string, required: false, hint: "אם ריק - הכפתור לא יוצג." }
       - { label: "טקסט כפתור קבוצת הווטסאפ", name: groupLabelHe, widget: string, required: false }
       - label: "סדנאות"
         name: items
         widget: list
-        summary: "{{fields.date}} — {{fields.titleHe}}"
+        summary: "{{fields.date}} - {{fields.titleHe}}"
         fields:
-          - { label: "מזהה (slug)", name: slug, widget: string, hint: "אותיות אנגלית/מספרים/מקפים בלבד — קובע את כתובת ה-URL של הסדנה, למשל mindful-dance-2026-10-08." }
+          - { label: "מזהה (slug)", name: slug, widget: string, hint: "אותיות אנגלית/מספרים/מקפים בלבד - קובע את כתובת ה-URL של הסדנה, למשל mindful-dance-2026-10-08." }
           - { label: "שם הסדנה", name: titleHe, widget: string }
           - { label: "שורה שנייה מתחת לשם", name: subtitleHe, widget: string, required: false }
           - { label: "תאריך", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false }
           - { label: "סדנה מתמשכת בלי תאריך קבוע", name: ongoing, widget: boolean, default: false, required: false, hint: "נשארת ברשימת הסדנאות ולא נעלמת בגלל תאריך שעבר." }
           - { label: "במקום תאריך (למשל: בתיאום אישי)", name: scheduleHe, widget: string, required: false }
           - { label: "הערת מחיר (למשל: ₪1400 לזוג)", name: priceNoteHe, widget: string, required: false }
-          - { label: "משפט מחיר מדויק (למשל: מחיר מומלץ 70-100 ₪)", name: priceLabelHe, widget: string, required: false, hint: "אם מולא — מוצג כמו שהוא, בלי מחיר מחושב." }
+          - { label: "משפט מחיר מדויק (למשל: מחיר מומלץ 70-100 ₪)", name: priceLabelHe, widget: string, required: false, hint: "אם מולא - מוצג כמו שהוא, בלי מחיר מחושב." }
           - { label: "שעה (למשל 20:00)", name: time, widget: string, required: false }
           - { label: "שעת סיום (אופציונלי)", name: endTime, widget: string, required: false }
           - { label: "מיקום", name: locationHe, widget: string }
@@ -146,8 +146,8 @@ singletons:
               - { label: "ליווי אישי לנשים", value: individual-guidance-women }
               - { label: "ליווי זוגי", value: couples-guidance }
               - { label: "סדנאות", value: workshops-format }
-          - { label: "קישור להרשמה", name: signupUrl, widget: string, required: false, hint: "אם ריק — מפנה לוואטסאפ. לא בשימוש כשיש משפט הגעה." }
-          - { label: "משפט הגעה בלי הרשמה", name: registrationHe, widget: string, required: false, hint: "אם מולא — אין כפתור הרשמה, והמשפט הזה מוצג במקום." }
+          - { label: "קישור להרשמה", name: signupUrl, widget: string, required: false, hint: "אם ריק - מפנה לוואטסאפ. לא בשימוש כשיש משפט הגעה." }
+          - { label: "משפט הגעה בלי הרשמה", name: registrationHe, widget: string, required: false, hint: "אם מולא - אין כפתור הרשמה, והמשפט הזה מוצג במקום." }
           - label: "סוג מחיר"
             name: priceType
             widget: select
@@ -224,11 +224,11 @@ singletons:
         widget: list
         summary: "{{fields.nameHe}}"
         fields:
-          - { label: "מזהה (slug)", name: slug, widget: string, hint: "אותיות אנגלית/מקפים — קובע את כתובת ה-URL, למשל meever-latabu." }
+          - { label: "מזהה (slug)", name: slug, widget: string, hint: "אותיות אנגלית/מקפים - קובע את כתובת ה-URL, למשל meever-latabu." }
           - { label: "מוצג", name: enabled, widget: boolean, default: true, hint: "כבוי מסתיר את התוכנית מהתפריט, מעמוד הפודקאסט, מעמוד הבית וממפת האתר. הכתובת הישנה חוזרת לעמוד הפודקאסט. התוכן נשאר. להחזיר כשיש פרקים: מוצג = כן." }
           - { label: "שם הפודקאסט", name: nameHe, widget: string }
           - { label: "תיאור", name: descHe, widget: text }
-          - { label: "סטטוס (למשל: בקרוב — משאירים ריק כשהוא באוויר)", name: statusHe, widget: string, required: false }
+          - { label: "סטטוס (למשל: בקרוב - משאירים ריק כשהוא באוויר)", name: statusHe, widget: string, required: false }
           - { label: "תמונה מקדימה", name: coverImage, widget: string, required: false, hint: "כתובת תמונה קבועה. אפשר להשאיר ריק." }
           - label: "קישורים לפלטפורמות האזנה"
             name: platformLinks
@@ -271,7 +271,7 @@ singletons:
         name: items
         widget: list
         summary: "{{fields.titleHe}}"
-        hint: "הרצאה מוקלטת היא גם 'סרטון' — פשוט מתארים אותה ככזו בתיאור."
+        hint: "הרצאה מוקלטת היא גם 'סרטון' - פשוט מתארים אותה ככזו בתיאור."
         fields:
           - { label: "מזהה (slug)", name: slug, widget: string }
           - { label: "כותרת", name: titleHe, widget: string }
@@ -314,8 +314,8 @@ singletons:
           - { label: "תאריך פרסום", name: dateISO, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false }
           - { label: "תמונה", name: image, widget: image, required: false }
           - { label: "תקציר קצר (מוצג בכרטיס)", name: excerptHe, widget: text }
-          - { label: "תוכן המאמר (הפוסט המלא)", name: bodyHe, widget: text, required: false, hint: "כתבי כאן את המאמר המלא — הוא נפתח לדף קריאה משלו. שורה ריקה = פסקה חדשה." }
-          - { label: "קישור חיצוני (במקום תוכן)", name: url, widget: string, required: false, hint: "אם משאירים את התוכן ריק — הכרטיס יוביל לקישור הזה." }
+          - { label: "תוכן המאמר (הפוסט המלא)", name: bodyHe, widget: text, required: false, hint: "כתבי כאן את המאמר המלא - הוא נפתח לדף קריאה משלו. שורה ריקה = פסקה חדשה." }
+          - { label: "קישור חיצוני (במקום תוכן)", name: url, widget: string, required: false, hint: "אם משאירים את התוכן ריק - הכרטיס יוביל לקישור הזה." }
 
   - name: store
     label: "חנות"
@@ -331,7 +331,7 @@ singletons:
           - { label: "כותרת", name: titleHe, widget: string }
           - { label: "כותרת משנה", name: subHe, widget: string, required: false }
           - { label: "תווית כפתור", name: ctaHe, widget: string }
-      - label: "טופס הזמנה (כשאין קישור לרכישה — ראו הסבר בשדה 'קישור לרכישה' למטה)"
+      - label: "טופס הזמנה (כשאין קישור לרכישה - ראו הסבר בשדה 'קישור לרכישה' למטה)"
         name: order
         widget: object
         collapsed: true
@@ -343,10 +343,10 @@ singletons:
       - label: "מוצרים"
         name: items
         widget: list
-        summary: "{{fields.titleHe}} — {{fields.price}} ₪"
+        summary: "{{fields.titleHe}} - {{fields.price}} ₪"
         fields:
           - { label: "שם המוצר", name: titleHe, widget: string }
-          - { label: "מזהה (slug) — אופציונלי, מאפשר דף מוצר עצמאי", name: slug, widget: string, required: false }
+          - { label: "מזהה (slug) - אופציונלי, מאפשר דף מוצר עצמאי", name: slug, widget: string, required: false }
           - { label: "קטגוריה (אופציונלי, למשל: שוברים)", name: category, widget: string, required: false }
           - { label: "תמונה", name: image, widget: image }
           - { label: "תיאור", name: descHe, widget: text }
@@ -355,7 +355,7 @@ singletons:
           - { label: "פעיל (מוצג באתר)", name: active, widget: boolean, default: true }
           - { label: "מומלץ", name: featured, widget: boolean, default: false }
           - { label: "סדר תצוגה (מספר קטן יותר = ראשון)", name: order, widget: number, default: 0, value_type: int }
-          - { label: "קישור לרכישה", name: buyUrl, widget: string, required: false, hint: "עם קישור (לדף תשלום אמיתי) — הכפתור עובר אליו ישירות. ריק — הכפתור פותח טופס קצר (שם + הערה) ואז שולח הכל בוואטסאפ." }
+          - { label: "קישור לרכישה", name: buyUrl, widget: string, required: false, hint: "עם קישור (לדף תשלום אמיתי) - הכפתור עובר אליו ישירות. ריק - הכפתור פותח טופס קצר (שם + הערה) ואז שולח הכל בוואטסאפ." }
 
   - name: legal
     label: "עמודים משפטיים"
@@ -394,7 +394,7 @@ singletons:
     fields:
       - { label: "אימייל", name: email, widget: string, hint: "מופיע ככפתור אימייל." }
       - { label: "אינסטגרם (כתובת)", name: instagram, widget: string }
-      - { label: "קישור וואטסאפ", name: whatsapp, widget: string, hint: "למשל https://wa.me/972XXXXXXXXX — גם כפתור הברירת־מחדל של כל הכפתורים." }
+      - { label: "קישור וואטסאפ", name: whatsapp, widget: string, hint: "למשל https://wa.me/972XXXXXXXXX - גם כפתור הברירת־מחדל של כל הכפתורים." }
       - { label: "קישור לקבוצת הוואטסאפ (עמוד יצירת קשר)", name: whatsappGroup, widget: string, required: false, hint: "נפתח בכרטיסייה חדשה מהבלוק שבראש עמוד יצירת הקשר." }
       - label: "רשתות חברתיות (מוצגות עם אייקון, גם בפוטר וגם בפרטי קשר)"
         name: socials
@@ -450,7 +450,7 @@ collections:
                 widget: object
                 fields:
                   - { label: "מוצג", name: enabled, widget: boolean, default: true }
-                  - { label: "כמה המלצות להציג (לא בשימוש — הקרוסלה מציגה את כולן)", name: limit, widget: number, default: 5, value_type: int }
+                  - { label: "כמה המלצות להציג (לא בשימוש - הקרוסלה מציגה את כולן)", name: limit, widget: number, default: 5, value_type: int }
               - label: "תוכן (מאמרים, פודקאסט, סרטונים)"
                 name: content
                 widget: object
@@ -519,7 +519,7 @@ collections:
               - { label: "שם", name: name, widget: string }
               - { label: "שם באנגלית (ישן, לא מוצג יותר ב-Hero)", name: hebrewName, widget: string, required: false }
               - { label: "שורת פתיח קטנה (ישן, לא מוצג יותר ב-Hero)", name: kicker, widget: string, required: false }
-              - { label: "שורת תפקיד (ישן, לא מוצג יותר ב-Hero — מלא רק בעמוד עליי)", name: role, widget: string, required: false }
+              - { label: "שורת תפקיד (ישן, לא מוצג יותר ב-Hero - מלא רק בעמוד עליי)", name: role, widget: string, required: false }
               - { label: "פסקת פתיחה (ישן, לא מוצג יותר ב-Hero)", name: lead, widget: text, required: false }
           - label: "עמוד הבית (Hero)"
             name: hero
@@ -534,8 +534,8 @@ collections:
               - { label: "רמז גלילה (אפשר להשאיר ריק כדי להסתיר)", name: scroll, widget: string, required: false }
               - { label: "תמונת ה-Hero", name: photo, widget: image }
               - { label: "תיאור תמונת הבית (לנגישות)", name: photoAlt, widget: string }
-              - { label: "מיקוד אופקי בתמונה (0–100, 50 = מרכז)", name: photoFocalX, widget: number, default: 50, min: 0, max: 100, value_type: int }
-              - { label: "מיקוד אנכי בתמונה (0–100, 0 = למעלה)", name: photoFocalY, widget: number, default: 30, min: 0, max: 100, value_type: int }
+              - { label: "מיקוד אופקי בתמונה (0-100, 50 = מרכז)", name: photoFocalX, widget: number, default: 50, min: 0, max: 100, value_type: int }
+              - { label: "מיקוד אנכי בתמונה (0-100, 0 = למעלה)", name: photoFocalY, widget: number, default: 30, min: 0, max: 100, value_type: int }
           - label: "ההרצאה"
             name: lecture
             widget: object
@@ -579,12 +579,12 @@ collections:
               - { label: "שורה ראשונה מתחת לכותרת", name: greeting, widget: string, required: false }
               - { label: "תמונה", name: photo, widget: image }
               - { label: "תיאור התמונה (נגישות)", name: photoAlt, widget: string }
-              - { label: "פסקאות (2–3, מוצגות גם בדף הבית וגם בעמוד עליי המלא)", name: paragraphs, widget: list, field: { label: פסקה, name: paragraph, widget: text } }
+              - { label: "פסקאות (2-3, מוצגות גם בדף הבית וגם בעמוד עליי המלא)", name: paragraphs, widget: list, field: { label: פסקה, name: paragraph, widget: text } }
               - label: "עובדות קצרות (מוצגות בעמוד עליי המלא בלבד; אפשר להשאיר ריק)"
                 name: facts
                 widget: list
                 required: false
-                summary: "{{fields.label}} — {{fields.value}}"
+                summary: "{{fields.label}} - {{fields.value}}"
                 fields:
                   - { label: "כותרת", name: label, widget: string }
                   - { label: "ערך", name: value, widget: string }
@@ -619,7 +619,7 @@ collections:
                 fields:
                   - { label: "ההמלצה", name: quote, widget: text }
                   - { label: "שם הממליצ/ה", name: name, widget: string }
-                  - { label: "להציג בדף הבית (לא בשימוש — כולן מוצגות)", name: featured, widget: boolean, default: false, required: false }
+                  - { label: "להציג בדף הבית (לא בשימוש - כולן מוצגות)", name: featured, widget: boolean, default: false, required: false }
           - label: "באנר שיחת היכרות (הטקסט נשמר; מוצג רק כשהמתג דולק)"
             name: freeCall
             widget: object
@@ -638,15 +638,15 @@ collections:
               - { label: "כותרת", name: line, widget: string }
               - { label: "טקסט משנה", name: sub, widget: string }
               - { label: "טקסט כפתור הוואטסאפ (לא הקישור)", name: whatsapp, widget: string, hint: "הקישור עצמו נמצא ב'פרטי קשר ורשתות'." }
-              - { label: "טופס — תווית שדה השם", name: formName, widget: string }
-              - { label: "טופס — placeholder שדה השם", name: formNamePlaceholder, widget: string }
-              - { label: "טופס — תווית שדה ההודעה", name: formMessage, widget: string }
-              - { label: "טופס — placeholder שדה ההודעה", name: formMessagePlaceholder, widget: string }
-              - { label: "טופס — תווית כפתור השליחה", name: formSubmit, widget: string }
-              - { label: "טופס — הערה מתחת לטופס", name: formNote, widget: string }
-              - { label: "קבוצת וואטסאפ — כותרת", name: groupTitle, widget: string }
-              - { label: "קבוצת וואטסאפ — טקסט", name: groupText, widget: string }
-              - { label: "קבוצת וואטסאפ — כפתור", name: groupCta, widget: string }
+              - { label: "טופס - תווית שדה השם", name: formName, widget: string }
+              - { label: "טופס - placeholder שדה השם", name: formNamePlaceholder, widget: string }
+              - { label: "טופס - תווית שדה ההודעה", name: formMessage, widget: string }
+              - { label: "טופס - placeholder שדה ההודעה", name: formMessagePlaceholder, widget: string }
+              - { label: "טופס - תווית כפתור השליחה", name: formSubmit, widget: string }
+              - { label: "טופס - הערה מתחת לטופס", name: formNote, widget: string }
+              - { label: "קבוצת וואטסאפ - כותרת", name: groupTitle, widget: string }
+              - { label: "קבוצת וואטסאפ - טקסט", name: groupText, widget: string }
+              - { label: "קבוצת וואטסאפ - כפתור", name: groupCta, widget: string }
               - { label: "ישן: טקסט אינסטגרם", name: instagram, widget: string, required: false }
           - label: "כותרת תחתונה (Footer)"
             name: footer

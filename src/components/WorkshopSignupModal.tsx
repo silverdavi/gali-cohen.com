@@ -5,9 +5,9 @@ import { formatTimeRange } from '../lib/formatDate';
 import type { Workshop } from '../cms/types';
 
 // The signup form used when a workshop has no real external registration
-// link (signupUrl empty in the CMS — checked via hasSignupLink, same pattern
-// as Product.hasCheckout) — composes a WhatsApp message with the workshop's
-// own real details (title, date, time, location, price — nothing invented)
+// link (signupUrl empty in the CMS - checked via hasSignupLink, same pattern
+// as Product.hasCheckout) - composes a WhatsApp message with the workshop's
+// own real details (title, date, time, location, price - nothing invented)
 // plus whatever the visitor filled in.
 export function WorkshopSignupModal({ workshop, onClose }: { workshop: Workshop; onClose: () => void }) {
   const { contact } = content;
@@ -27,7 +27,7 @@ export function WorkshopSignupModal({ workshop, onClose }: { workshop: Workshop;
   }, [onClose]);
 
   const handleSubmit = (e: FormEvent) => {
-    e.preventDefault(); // native form-action would submit off-origin — blocked by CSP, and not what we want anyway
+    e.preventDefault(); // native form-action would submit off-origin - blocked by CSP, and not what we want anyway
     const when = formatTimeRange(workshop.time, workshop.endTime);
     const lines = [
       `היי, אשמח להירשם לסדנה: ${workshop.title}`,

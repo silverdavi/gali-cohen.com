@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-// The shared lightbox video player — used by the podcast show page (whole
+// The shared lightbox video player - used by the podcast show page (whole
 // playlist), podcast episode pages, and the videos section. Same
 // reader-scrim/reader pattern as the blog reader, just holding a 16:9 embed.
 export function VideoPlayerModal({ title, embedUrl, onClose }: { title: string; embedUrl: string; onClose: () => void }) {

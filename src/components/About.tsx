@@ -5,7 +5,7 @@ import { Cinemagraph } from './Cinemagraph';
 import { content } from '../content';
 import { clipFor } from '../clips';
 
-// Home teaser only — photo + 2–3 short paragraphs + a CTA onward. The full
+// Home teaser only - photo + 2-3 short paragraphs + a CTA onward. The full
 // story/training/approach (and the personal-story lecture content) lives on
 // /about now (AboutPage.tsx).
 export function About() {

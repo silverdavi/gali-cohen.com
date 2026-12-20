@@ -104,14 +104,14 @@ function FeedbackPhotos({ feedback }: { feedback: WorkshopFeedback }) {
 }
 
 const STATUS_NOTE: Record<string, string> = {
-  'sold-out': 'הסדנה מלאה — אפשר להשאיר פרטים לרשימת המתנה.',
+  'sold-out': 'הסדנה מלאה - אפשר להשאיר פרטים לרשימת המתנה.',
   cancelled: 'הסדנה בוטלה.',
   completed: 'הסדנה הזו כבר התקיימה.',
 };
 
 // A dated, experiential page rather than a plain product card (brief: hero
 // image, emotional intro, what-happens/who-for, practical details, FAQ,
-// related workshops) — every piece past the hero/meta/desc/price/CTA that
+// related workshops) - every piece past the hero/meta/desc/price/CTA that
 // already existed is optional and renders nothing until Gali supplies real
 // copy for it, same discipline as the rest of the site.
 export function WorkshopPage() {
@@ -132,17 +132,31 @@ export function WorkshopPage() {
   return (
     <div className="container page workshop-page">
       <Breadcrumbs items={[{ label: content.nav.events, path: '/workshops' }, { label: w.title }]} />
-      {w.image && (
+      {(w.promoVideo || w.image) && (
         <Reveal>
-          <div className={w.imageFull ? 'workshop-page-media is-full' : 'workshop-page-media'}>
-            <Cinemagraph
-              src={w.image}
-              clip={clipFor(w.image)}
-              alt={w.title}
-              sizes="(max-width: 880px) 92vw, 1100px"
-              style={w.imageFocalX != null ? { objectPosition: `${w.imageFocalX}% ${w.imageFocalY ?? 50}%` } : undefined}
-            />
-          </div>
+          {w.promoVideo ? (
+            <div className="workshop-page-media is-hero-video">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={w.promoPoster || undefined}
+                aria-label={w.title}
+              >
+                <source src={w.promoVideo} type="video/mp4" />
+              </video>
+            </div>
+          ) : (
+            <div className={w.imageFull ? 'workshop-page-media is-full' : 'workshop-page-media'}>
+              <Cinemagraph
+                src={w.image}
+                clip={clipFor(w.image)}
+                alt={w.title}
+                sizes="(max-width: 880px) 92vw, 1100px"
+                style={w.imageFocalX != null ? { objectPosition: `${w.imageFocalX}% ${w.imageFocalY ?? 50}%` } : undefined}
+              />
+            </div>
+          )}
         </Reveal>
       )}
 
@@ -216,21 +230,6 @@ export function WorkshopPage() {
           ))}
 
         {w.feedback && <FeedbackPhotos feedback={w.feedback} />}
-
-        {w.promoVideo && (
-          <div className="workshop-promo">
-            <h2 className="workshop-subhead">הצצה לערב אקסטטיקקאו</h2>
-            <video
-              className="workshop-promo-video"
-              controls
-              playsInline
-              preload="metadata"
-              poster={w.promoPoster || undefined}
-            >
-              <source src={w.promoVideo} type="video/mp4" />
-            </video>
-          </div>
-        )}
 
         {w.gallery.length > 0 && (
           <div className="workshop-gallery">

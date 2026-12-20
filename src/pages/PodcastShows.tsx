@@ -10,7 +10,7 @@ import { toEmbedUrl } from '../lib/youtube';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 // A show with no episodes yet (both shows today) opens the in-page player
-// modal directly on click — no need to leave this page to press play
+// modal directly on click - no need to leave this page to press play
 // (matches the Home teaser's PodcastTeaser). A show with real episodes still
 // goes to its own page, since there's a real choice to make there.
 export function PodcastShows() {

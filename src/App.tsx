@@ -22,13 +22,13 @@ import { LegalPage } from './components/LegalPage';
 import { legal } from './content';
 import { sectionEnabled } from './lib/sections';
 
-// Real routes, real URLs — every route below also gets a static
+// Real routes, real URLs - every route below also gets a static
 // dist/<path>/index.html at build time (scripts/generate-static-pages.mjs)
 // with entity-specific SEO tags, so a shared workshop/article/episode link
 // unfurls correctly on WhatsApp/Facebook before any JS runs. Once JS boots,
 // react-router-dom takes over client-side navigation between the same paths.
 // GitHub Pages' 404.html (a copy of index.html) keeps every deep link
-// bootable on a fresh load, same trick as before — just serving more routes
+// bootable on a fresh load, same trick as before - just serving more routes
 // now instead of only the three legal pages.
 export default function App() {
   return (

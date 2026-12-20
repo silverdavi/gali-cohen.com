@@ -9,15 +9,15 @@ import { clipFor } from '../clips';
 import { BrandIcon } from './BrandIcon';
 import { hasBrandIcon } from '../lib/brandIcon';
 
-// The contact + social hub — used both standalone (/contact, via
+// The contact + social hub - used both standalone (/contact, via
 // ContactPage.tsx) and embedded as Home's closing section. No own
 // <section>/<container> of its own (each caller supplies that), just
 // id="contact" on this block. WhatsApp is the prominent button; a short form
 // beneath it composes a message and hands it to WhatsApp (there's no backend
-// on this static site — and WhatsApp is already how every other CTA on the
+// on this static site - and WhatsApp is already how every other CTA on the
 // page gets in touch); the rest of the networks (and email) sit below as
 // labelled brand icons. Social links come from site.yaml → socials; empty
-// URLs — and any label BrandIcon can't draw a glyph for — are skipped, so a
+// URLs - and any label BrandIcon can't draw a glyph for - are skipped, so a
 // CMS typo never leaves a blank, clickable circle sitting in the middle of
 // the site's one conversion block.
 export function Contact({ titleAs: Title = 'h2' }: { titleAs?: 'h1' | 'h2' } = {}) {
@@ -28,8 +28,8 @@ export function Contact({ titleAs: Title = 'h2' }: { titleAs?: 'h1' | 'h2' } = {
   const [message, setMessage] = useState('');
 
   const handleSubmit = (e: FormEvent) => {
-    e.preventDefault(); // native form-action would submit off-origin — blocked by CSP, and not what we want anyway
-    const text = name.trim() ? `${message.trim()}\n\n— ${name.trim()}` : message.trim();
+    e.preventDefault(); // native form-action would submit off-origin - blocked by CSP, and not what we want anyway
+    const text = name.trim() ? `${message.trim()}\n\n- ${name.trim()}` : message.trim();
     window.open(`${site.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 

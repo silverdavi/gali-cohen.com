@@ -3,7 +3,7 @@ import { features } from '../features';
 import { photoSources } from '../lib/photo';
 
 // A "living still": shows the ordinary photo (the poster) at rest, and plays a
-// short, muted, seamless loop on top only while hovered — a subtle swish that
+// short, muted, seamless loop on top only while hovered - a subtle swish that
 // rewards intent rather than animating the whole page at once. On touch devices
 // (no hover) it falls back to playing while in view, so it isn't dead there.
 // Degrades to a plain <img> when:
@@ -14,7 +14,7 @@ import { photoSources } from '../lib/photo';
 // shift, and a missing/failed clip simply leaves the photo standing still.
 
 type Props = {
-  /** The still image — used as the poster and as the no-motion fallback. */
+  /** The still image - used as the poster and as the no-motion fallback. */
   src: string;
   /** Base path of the loop without extension, e.g. "/clips/portrait"
    *  (resolves to .webm then .mp4). Omit to stay a plain photo. */
@@ -70,7 +70,7 @@ export function Cinemagraph({
       try {
         v.currentTime = 0;
       } catch {
-        /* not seekable yet — harmless */
+        /* not seekable yet - harmless */
       }
     };
 
@@ -87,7 +87,7 @@ export function Cinemagraph({
       };
     }
 
-    // No hover (touch): play while on screen, pause when it leaves — keeps it
+    // No hover (touch): play while on screen, pause when it leaves - keeps it
     // battery-friendly on long scrolls.
     const io = new IntersectionObserver(
       (entries) => {

@@ -3,7 +3,7 @@ import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 // Rendered for any unmatched route, AND reused by entity pages (workshop,
 // article, show, episode, product) when a URL matches the pattern but no
-// entity with that slug exists — never a silent fall-through to Home.
+// entity with that slug exists - never a silent fall-through to Home.
 export function NotFoundPage() {
   useDocumentMeta('הדף לא נמצא · גלי גאולה כהן');
   return (

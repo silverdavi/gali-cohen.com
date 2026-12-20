@@ -19,13 +19,13 @@ type RawFile = {
 
 const raw = zodiacFile as RawFile;
 
-// A localized month/day range label, e.g. "May 21 – Jun 20" / "21 במאי – 20 ביוני".
+// A localized month/day range label, e.g. "May 21 - Jun 20" / "21 במאי - 20 ביוני".
 const md = new Intl.DateTimeFormat(isHe ? 'he-IL' : 'en-US', { month: 'short', day: 'numeric' });
 function rangeLabel(sign: SignKey): string {
   const r = signRange(sign);
   const from = md.format(new Date(2025, r.from.m - 1, r.from.d));
   const to = md.format(new Date(2025, r.to.m - 1, r.to.d));
-  return `${from} – ${to}`;
+  return `${from} - ${to}`;
 }
 
 export type Sign = {

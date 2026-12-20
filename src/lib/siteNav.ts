@@ -1,5 +1,5 @@
 // Single source of truth for the top nav's real routes (replaces the old
-// in-page-anchor sectionNav.ts — every entry here is a real page now, not a
+// in-page-anchor sectionNav.ts - every entry here is a real page now, not a
 // scroll target on one long page). A section only appears if it has content.
 import { content } from '../content';
 import { getAllWorkshops, getAllArticles, getAllShows, getAllVideos, getAllProducts } from '../cms/queries';

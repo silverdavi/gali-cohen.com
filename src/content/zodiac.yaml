@@ -1,4 +1,4 @@
-# Zodiac sign copy — both languages per record (like the CMS collections).
+# Zodiac sign copy - both languages per record (like the CMS collections).
 # Date ranges and constellation geometry are NOT here; those live in
 # src/lib/astro.ts (they're computation/data, not translatable copy).
 # symbol: the astrological glyph (Unicode). element keys map to astro.elements.
@@ -8,8 +8,8 @@ signs:
     nameHe: "טלה"
     nameEn: "Aries"
     element: fire
-    traitHe: "הניצוץ הראשון — מתחיל לפני שכולם מוכנים."
-    traitEn: "The first spark — begins before the others are ready."
+    traitHe: "הניצוץ הראשון - מתחיל לפני שכולם מוכנים."
+    traitEn: "The first spark - begins before the others are ready."
   taurus:
     symbol: "♉"
     nameHe: "שור"

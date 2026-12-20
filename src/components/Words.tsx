@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { SectionHead } from './SectionHead';
 import { content } from '../content';
 
-// One testimonial at a time — the original slider (arrows, dots, swipe,
+// One testimonial at a time - the original slider (arrows, dots, swipe,
 // auto-advance). Every item in wordsSection is included, so a testimonial
 // added in the content file shows up here without a separate "featured" flag.
 // Long quotes stay in the DOM in full; a "read more" control only un-clamps

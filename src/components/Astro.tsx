@@ -154,7 +154,7 @@ export function Astro() {
                   <label className="astro-field">
                     <span className="astro-field-label">{astro.monthLabel}</span>
                     <select value={month} onChange={(e) => setMonth(e.target.value)} required>
-                      <option value="" disabled>—</option>
+                      <option value="" disabled>-</option>
                       {months.map((name, i) => (
                         <option key={i} value={i + 1}>{name}</option>
                       ))}
@@ -163,7 +163,7 @@ export function Astro() {
                   <label className="astro-field">
                     <span className="astro-field-label">{astro.dayLabel}</span>
                     <select value={day} onChange={(e) => setDay(e.target.value)} required>
-                      <option value="" disabled>—</option>
+                      <option value="" disabled>-</option>
                       {Array.from({ length: 31 }, (_, i) => (
                         <option key={i} value={i + 1}>{i + 1}</option>
                       ))}
