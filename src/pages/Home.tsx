@@ -1,6 +1,7 @@
 import { Hero } from '../components/Hero';
 import { About } from '../components/About';
 import { ServicesTeaser } from '../components/ServicesTeaser';
+import { PrivateTantraTeaser } from '../components/PrivateTantraTeaser';
 import { WorkshopsTeaser } from '../components/WorkshopsTeaser';
 import { Words } from '../components/Words';
 import { SectionHead } from '../components/SectionHead';
@@ -37,6 +38,7 @@ export function Home() {
     <>
       <Hero />
       {cfg.services.enabled && <ServicesTeaser />}
+      <PrivateTantraTeaser />
       {cfg.workshops.enabled && <WorkshopsTeaser limit={cfg.workshops.limit} />}
       {cfg.testimonials.enabled && <Words />}
       {showWriting && (
