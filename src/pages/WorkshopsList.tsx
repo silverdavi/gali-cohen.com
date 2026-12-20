@@ -13,7 +13,7 @@ import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 function WorkshopCard({ w, index }: { w: Workshop; index: number }) {
   const when = formatTimeRange(w.time, w.endTime);
-  const whatsappCta = w.hasSignupLink && w.status !== 'sold-out';
+  const whatsappCta = !w.registration && w.status !== 'sold-out';
   const body = (
     <>
       <div className="workshop-teaser-media">

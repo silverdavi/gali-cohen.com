@@ -21,7 +21,7 @@ export function WorkshopsTeaser({ limit }: { limit?: number }) {
         <div className="workshop-teaser-grid">
           {upcoming.map((w, i) => {
             const when = formatTimeRange(w.time, w.endTime);
-            const whatsappCta = w.hasSignupLink && w.status !== 'sold-out';
+            const whatsappCta = !w.registration && w.status !== 'sold-out';
             const body = (
               <>
                 <div className="workshop-teaser-media">

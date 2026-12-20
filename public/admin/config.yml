@@ -147,6 +147,7 @@ singletons:
               - { label: "ליווי זוגי", value: couples-guidance }
               - { label: "סדנאות", value: workshops-format }
           - { label: "קישור להרשמה", name: signupUrl, widget: string, required: false, hint: "אם ריק - מפנה לוואטסאפ. לא בשימוש כשיש משפט הגעה." }
+          - { label: "הודעת וואטסאפ מוכנה להרשמה", name: signupTextHe, widget: string, required: false, hint: "אם מולא - כפתור ההרשמה פותח וואטסאפ עם המשפט הזה." }
           - { label: "משפט הגעה בלי הרשמה", name: registrationHe, widget: string, required: false, hint: "אם מולא - אין כפתור הרשמה, והמשפט הזה מוצג במקום." }
           - label: "סוג מחיר"
             name: priceType

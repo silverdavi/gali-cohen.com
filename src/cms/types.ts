@@ -63,6 +63,8 @@ export type Workshop = {
   signupHref: string;
   /** whether signupHref is a real link Gali supplied, vs. the bare WhatsApp fallback */
   hasSignupLink: boolean;
+  /** Pre-filled WhatsApp message. Empty when the workshop uses the default signup text. */
+  signupText: string;
   price: Price;
   capacity: string;
   status: WorkshopStatus;

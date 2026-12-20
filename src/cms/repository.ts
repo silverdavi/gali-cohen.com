@@ -69,6 +69,8 @@ export type RawWorkshop = RawPrice & {
   gallery?: string[];
   categorySlug?: string;
   signupUrl?: string;
+  /** Pre-filled WhatsApp text. When set, the workshop page opens WhatsApp directly. */
+  signupTextHe?: string;
   capacity?: string;
   status: 'draft' | 'upcoming' | 'sold-out' | 'completed' | 'cancelled';
   featured?: boolean;
