@@ -6,7 +6,7 @@ import { hasBrandIcon } from '../lib/brandIcon';
 
 export function Footer() {
   const { profile, footer } = content;
-  // A missing URL, or a label BrandIcon can't draw a glyph for, is skipped —
+  // A missing URL, or a label BrandIcon can't draw a glyph for, is skipped -
   // never a broken/blank icon.
   const socials = (site.socials ?? []).filter((s) => s.url && s.url.trim() && hasBrandIcon(s.label, s.url));
 
@@ -28,7 +28,7 @@ export function Footer() {
           ))}
         </div>
       )}
-      {/* Same list as the header nav (siteNav) — a real site map, not a
+      {/* Same list as the header nav (siteNav) - a real site map, not a
           hand-maintained second copy that can drift out of sync. */}
       <nav className="footer-sitemap" aria-label="מפת האתר">
         {siteNav.map((item) => (

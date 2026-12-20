@@ -7,7 +7,7 @@ import { clipFor } from '../clips';
 
 // Home teaser: the three fixed service categories as large editorial rows
 // (photo one side, text the other, alternating down the section) rather than
-// a card grid — reuses the exact row/alternation pattern already proven on
+// a card grid - reuses the exact row/alternation pattern already proven on
 // ServiceCategoryPage's tracks list (.practices-list/.practice), so the CTA-
 // driving section right after the hero reads as a considered sequence rather
 // than a fourth near-identical 3-card grid down the home page. No track/price

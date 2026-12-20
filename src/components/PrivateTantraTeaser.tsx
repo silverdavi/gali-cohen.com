@@ -27,8 +27,7 @@ export function PrivateTantraTeaser() {
               />
             </div>
             <div className="private-tantra-copy">
-              <p>סדנה חוויתית פרטית ואינטימית לזוג אחד, מותאמת לצרכים שלכם, להעמקת החיבור, התקשורת והאינטימיות.</p>
-              <p>המפגש מעמיק הקשבה ומגע קשוב, ומזמין אתכם להתקרב מחדש לאהבה ולעונג.</p>
+              <p>סדנה פרטית לזוגות בתיאום אישי בתל אביב. כ-3 שעות של חיבור, הקשבה ומגע קשוב, עם כלים שתוכלו לקחת איתכם הביתה.</p>
               <Link className="btn btn-primary" to="/workshops/private-tantra-couples">לפרטים ותיאום סדנה פרטית</Link>
             </div>
           </article>

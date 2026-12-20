@@ -38,7 +38,7 @@ const DEFAULTS: Record<FeatureKey, boolean> = {
   photoHover: true,
   photoMotion: true,
   figureSway: true,
-  astrology: false, // removed per Gali — no celestial section or nav moon
+  astrology: false, // removed per Gali - no celestial section or nav moon
   astroMotion: false,
   zodiacMedallions: false,
   ambientLight: true,
@@ -51,7 +51,7 @@ const DEFAULTS: Record<FeatureKey, boolean> = {
   bandParallax: true,
   swayReveal: true,
   quoteLift: true,
-  medallionSpin: false, // off for the real session photo — a slow-spinning person reads oddly
+  medallionSpin: false, // off for the real session photo - a slow-spinning person reads oddly
   magneticCta: true,
   cursorRipple: true,
   showStore: true,

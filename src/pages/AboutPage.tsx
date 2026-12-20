@@ -10,7 +10,7 @@ import { features } from '../features';
 
 // Full about page: the home teaser's photo + paragraphs + facts, folding in
 // the personal-story lecture content (Story.tsx used to be its own section,
-// gated by showStory — it reads naturally as the deeper half of "who she is").
+// gated by showStory - it reads naturally as the deeper half of "who she is").
 export function AboutPage() {
   const { aboutSection, storySection } = content;
   useDocumentMeta(`${aboutSection.title} · גלי גאולה כהן`, aboutSection.paragraphs[0]?.slice(0, 160));

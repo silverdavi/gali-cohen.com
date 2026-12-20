@@ -7,7 +7,7 @@ import { features } from './features'
 
 document.documentElement.lang = lang
 document.documentElement.dir = dir
-// title/description are no longer set here — every routed page sets its own
+// title/description are no longer set here - every routed page sets its own
 // via useDocumentMeta(), matching what the static-generation script already
 // baked into that route's raw HTML for crawlers/link-unfurlers.
 

@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 
 // A floating accessibility toolbar, always present (site pages + legal pages).
 // Lets a visitor adjust text size, contrast, grayscale, link underlining and
-// motion — independent of the decorative `features` flags, which only cover
+// motion - independent of the decorative `features` flags, which only cover
 // whether an effect exists at all, not a visitor's own access needs.
 //
 // Note on "stop motion": it freezes CSS transitions/animations site-wide, but
 // can't retroactively stop Framer Motion's scroll-linked parallax (e.g. the
-// photo band) — that's driven by JS on every scroll frame, not CSS. Visitors
+// photo band) - that's driven by JS on every scroll frame, not CSS. Visitors
 // who need that off too are already covered by the OS-level "reduce motion"
 // setting, which those specific effects already honor on their own.
 type A11ySettings = {
@@ -43,7 +43,7 @@ function load(): A11ySettings {
 
 function apply(settings: A11ySettings) {
   const root = document.documentElement;
-  // Setting the root font-size does nothing here — every --fs-* token in
+  // Setting the root font-size does nothing here - every --fs-* token in
   // index.css is defined in absolute px/clamp(px), not rem/em, so nothing
   // actually inherits from it. The tokens instead multiply themselves by this
   // custom property (default 1 when unset), which is the real lever.
@@ -73,7 +73,7 @@ export function Accessibility() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     } catch {
-      /* storage unavailable (private mode, quota) — settings just won't persist */
+      /* storage unavailable (private mode, quota) - settings just won't persist */
     }
   }, [settings]);
 

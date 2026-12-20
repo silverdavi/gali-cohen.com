@@ -55,10 +55,10 @@ function WorkshopCard({ w, index }: { w: Workshop; index: number }) {
 }
 
 // A card grid (not a plain row-list) so the page reads the same whether
-// there's one upcoming workshop or many — matches the Home teaser's visual
+// there's one upcoming workshop or many - matches the Home teaser's visual
 // language instead of a separate, plainer layout. Past/completed workshops
 // are not shown here (their own /workshops/<slug> page still resolves if
-// someone already has the link — just not surfaced from this listing).
+// someone already has the link - just not surfaced from this listing).
 export function WorkshopsList() {
   const { featured, upcoming } = getWorkshopsPageListing();
   useDocumentMeta(`${workshopsHeading.label} · גלי גאולה כהן`);

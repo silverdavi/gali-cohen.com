@@ -1,5 +1,5 @@
 // Domain types every component/page consumes. Nothing here mirrors the raw
-// YAML shape verbatim — that's `repository.ts`'s job. Components only ever
+// YAML shape verbatim - that's `repository.ts`'s job. Components only ever
 // import from `queries.ts`, and only ever see these types.
 
 export type Heading = { label: string; title: string; sub: string; cta: string };
@@ -29,7 +29,7 @@ export type ServiceCategory = {
   photoAlt: string;
   metaDescription: string;
   tracks: ServiceTrack[];
-  /** the guidance journey, "01/02/03" style — optional, empty until Gali supplies it */
+  /** the guidance journey, "01/02/03" style - optional, empty until Gali supplies it */
   processSteps: ProcessStep[];
 };
 
@@ -88,7 +88,7 @@ export type Workshop = {
   dateLabel: string;
   day: string;
   month: string;
-  /** short emotional opener, distinct from the practical `desc` — optional */
+  /** short emotional opener, distinct from the practical `desc` - optional */
   intro: string;
   /** optional, plain text */
   whatHappens: string;

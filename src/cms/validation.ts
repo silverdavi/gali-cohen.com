@@ -1,5 +1,5 @@
 // Build-time content validation. Every check here throws (which fails the
-// build) rather than warns — a bad CMS edit should surface as a clear,
+// build) rather than warns - a bad CMS edit should surface as a clear,
 // immediate build failure, not a partially-broken deploy. Called from a Vite
 // `buildStart` hook (vite.config.ts) so it fails before any bundling work is
 // spent, and again by the static-generation script as a second gate.
@@ -24,7 +24,7 @@ export function validateContent(): void {
         errors.push(`Service "${cat.slug}" / "${track.title}": priceType is "fixed" but price is not a valid number.`);
       }
       if (track.price.type === 'contact' && track.price.amount != null) {
-        errors.push(`Service "${cat.slug}" / "${track.title}": priceType is "contact" but price is set — should be null.`);
+        errors.push(`Service "${cat.slug}" / "${track.title}": priceType is "contact" but price is set - should be null.`);
       }
     }
   }
@@ -53,7 +53,7 @@ export function validateContent(): void {
     }
   }
 
-  // Podcast — episode slug uniqueness *within* a show; cache.ts already throws on
+  // Podcast - episode slug uniqueness *within* a show; cache.ts already throws on
   // duplicate show slugs and duplicate show/episode pairs, so this only adds the
   // field-level checks cache.ts doesn't do.
   for (const show of podcastShows) {
@@ -76,7 +76,7 @@ export function validateContent(): void {
     }
   }
 
-  // Products — slug uniqueness (where present) already enforced by cache.ts
+  // Products - slug uniqueness (where present) already enforced by cache.ts
   for (const p of products) {
     if (p.price < 0) errors.push(`Product "${p.title}": price must be >= 0.`);
     if (p.salePrice != null && (p.salePrice < 0 || p.salePrice > p.price)) {

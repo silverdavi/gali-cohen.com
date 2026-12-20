@@ -1,7 +1,7 @@
 import { features } from '../features';
 
 // Two ambient layers that live behind the content:
-//  · a slow warm light field — three soft blobs of sun-coloured light drifting
+//  · a slow warm light field - three soft blobs of sun-coloured light drifting
 //    on long, offset loops, so the page feels lit by moving daylight/water, not
 //    printed on flat paper. Sits above the paper, below the text.
 //  · a fine film grain over everything, for the tactile, premium feel of good

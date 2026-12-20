@@ -1,10 +1,10 @@
-// Astrology logic — pure, framework-free, and fully client-side.
+// Astrology logic - pure, framework-free, and fully client-side.
 //
 // Two computations power the widget:
 //   1. the tropical sun sign for a given calendar day (zodiac "season"), and
 //   2. the moon's phase for a given moment (illuminated fraction + named phase).
 // Plus stylized vector geometry for each constellation (gold line-art). None of
-// this is translatable copy — names/traits live in zodiac.yaml; this file is
+// this is translatable copy - names/traits live in zodiac.yaml; this file is
 // data + math only.
 
 export type SignKey =

@@ -1,12 +1,12 @@
 // Runs after `vite build` (see package.json). Validates CMS content (fails
 // the build loudly on a bad edit), then emits one dist/<route>/index.html per
-// entity — same bundle, different <head> — so a shared workshop/article/
+// entity - same bundle, different <head> - so a shared workshop/article/
 // episode/product link unfurls correctly on WhatsApp/Facebook and is
 // crawlable, since link-unfurlers read the raw HTML response and never run
 // JS. Also rewrites dist/sitemap.xml to list every generated route.
 //
 // Loads the app's own TS modules (including .yaml imports, via the project's
-// @rollup/plugin-yaml Vite plugin) through Vite's programmatic SSR API —
+// @rollup/plugin-yaml Vite plugin) through Vite's programmatic SSR API -
 // same parsed/mapped domain objects the React app uses, zero duplicated
 // mapping logic, zero extra YAML-parsing dependency.
 import { createServer } from 'vite';
@@ -25,7 +25,7 @@ const PERSON = {
   url: `${SITE_URL}/`,
 };
 
-// Routes owned by the app itself (no entity slug) — the collision check below
+// Routes owned by the app itself (no entity slug) - the collision check below
 // guards against a CMS slug accidentally matching one of these, e.g. a
 // workshop slugged "services". The three legal pages are NOT in this set:
 // they're deliberately in the generated `routes` list below (each needs its
@@ -71,7 +71,7 @@ function injectHead(template, route) {
 
 async function main() {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) {
-    console.error('dist/index.html not found — run `vite build` before this script.');
+    console.error('dist/index.html not found - run `vite build` before this script.');
     process.exit(1);
   }
 
@@ -230,7 +230,7 @@ async function main() {
     // Services and workshops publish no subtitle of their own, so they keep
     // the description they already had.
     const inheritedHubDescription =
-      'מטפלת ומלווה נשים וזוגות בתל אביב. ליווי אישי, תהליך זוגי, וסדנאות — מיינדפול דאנס לזוגות, תנועה, מדיטציה ונשימה.';
+      'מטפלת ומלווה נשים וזוגות בתל אביב. ליווי אישי, תהליך זוגי, וסדנאות - מיינדפול דאנס לזוגות, תנועה, מדיטציה ונשימה.';
     const hubs = [
       {
         path: '/lectures',
@@ -286,7 +286,7 @@ async function main() {
 
     // Fail loudly on a route colliding with a static route, or two entities
     // racing for the same generated path (cache.ts already guards per-entity
-    // slug uniqueness — this is the cross-entity-type check on top of that).
+    // slug uniqueness - this is the cross-entity-type check on top of that).
     const seen = new Set();
     for (const r of routes) {
       if (STATIC_ROUTES.has(r.path)) {

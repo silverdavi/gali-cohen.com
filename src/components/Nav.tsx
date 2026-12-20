@@ -23,7 +23,7 @@ export function Nav() {
   const lastY = useRef(0);
   const location = useLocation();
 
-  // Real routes now (not in-page anchors) — "active" is whichever nav item's
+  // Real routes now (not in-page anchors) - "active" is whichever nav item's
   // path the current URL is under, not a scroll-spy. Simpler and more correct
   // once every section is its own page rather than a scroll stop on one long
   // page.
@@ -72,7 +72,7 @@ export function Nav() {
           <span className="nav-name">{content.profile.name}</span>
         </Link>
 
-        {/* Desktop-only index (hidden ≤880px via CSS — the drawer covers phones). */}
+        {/* Desktop-only index (hidden ≤880px via CSS - the drawer covers phones). */}
         <div className="nav-index">
           {items.map((it) => (
             <Link key={it.path} to={it.path} className={`nav-item${isActive(it.path) ? ' is-active' : ''}`}>
@@ -107,7 +107,7 @@ export function Nav() {
 
     {/* Siblings of <nav>, not children: .nav gets backdrop-filter once scrolled,
         and a backdrop-filter ancestor creates a new containing block for a
-        position:fixed descendant — that silently resized this drawer down to
+        position:fixed descendant - that silently resized this drawer down to
         the nav bar's own height (a few hundred px) instead of the viewport
         the moment the page scrolled while it was open. */}
     <div

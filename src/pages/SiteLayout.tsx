@@ -5,11 +5,11 @@ import { Footer } from '../components/Footer';
 import { Accessibility } from '../components/Accessibility';
 import { content } from '../content';
 
-// The one shell every route renders inside — Nav, page content, Footer,
+// The one shell every route renders inside - Nav, page content, Footer,
 // Accessibility, skip-link. Replaces LegalPage.tsx's old bespoke minimal
 // header: that existed only because Nav's scroll-spy assumed the home page's
 // sections were in the DOM, which is no longer true now that Nav highlights
-// by route instead of by scroll position — so every page can safely carry
+// by route instead of by scroll position - so every page can safely carry
 // the full Nav now.
 export function SiteLayout() {
   const location = useLocation();

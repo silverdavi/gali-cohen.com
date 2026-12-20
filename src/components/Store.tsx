@@ -12,11 +12,11 @@ import { features } from '../features';
 import { clipFor } from '../clips';
 
 // Self-contained (own <section>+<container>) so it works both as the /store
-// route's content and embedded as a home teaser — no title/meta side effect
+// route's content and embedded as a home teaser - no title/meta side effect
 // here, since embedding it on Home must not clobber Home's own title
 // (see pages/StorePage.tsx, which wraps this for the standalone route).
 //
-// A product with its own buyUrl (a real checkout page) links straight out —
+// A product with its own buyUrl (a real checkout page) links straight out -
 // that page collects its own details. One without falls back to a WhatsApp
 // order form (name + optional note) instead of a bare, contextless chat.
 export function Store({ titleAs = 'h2' }: { titleAs?: 'h1' | 'h2' }) {
@@ -33,7 +33,7 @@ export function Store({ titleAs = 'h2' }: { titleAs?: 'h1' | 'h2' }) {
         <div className="store-grid">
           {items.map((p, i) => {
             const price = formatProductPrice(p.price, p.salePrice);
-            // The media/title/desc link to the detail page (when there is one) —
+            // The media/title/desc link to the detail page (when there is one) -
             // the price+CTA row stays a sibling, never nested inside that link,
             // since it's its own interactive element (button or anchor).
             const media = (

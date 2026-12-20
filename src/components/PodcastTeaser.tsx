@@ -5,11 +5,11 @@ import { getAllShows, podcastHeading } from '../cms/queries';
 import { toEmbedUrl } from '../lib/youtube';
 import { VideoPlayerModal } from './VideoPlayerModal';
 
-// Home teaser — part of the combined "content" group (with BlogTeaser and
+// Home teaser - part of the combined "content" group (with BlogTeaser and
 // VideosTeaser), so it does NOT self-wrap in its own <section>/<container>,
 // matching those. A card per show: for a show with no episodes yet (both
 // shows today), listening opens the same in-page player modal used on
-// /podcast/<slug> — no need to leave the home page just to press play. A
+// /podcast/<slug> - no need to leave the home page just to press play. A
 // show with real episodes still goes to its page instead, since there's a
 // real choice to make there (which episode), not just one thing to play.
 export function PodcastTeaser() {

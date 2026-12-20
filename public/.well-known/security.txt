@@ -1,4 +1,4 @@
-# https://securitytxt.org/ — RFC 9116
+# https://securitytxt.org/ - RFC 9116
 # How to report a security issue with galigeula.com.
 Contact: mailto:hello@galigeula.com
 Expires: 2027-06-13T00:00:00.000Z

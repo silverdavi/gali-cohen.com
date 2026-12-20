@@ -3,7 +3,7 @@ import { content, site } from '../content';
 import { storeOrderForm, formatProductPrice } from '../cms/queries';
 import type { Product } from '../cms/types';
 
-// The order form used when a product has no real checkout link — composes a
+// The order form used when a product has no real checkout link - composes a
 // WhatsApp message with the product, price, an optional note, and a name.
 export function ProductOrderModal({ product, onClose }: { product: Product; onClose: () => void }) {
   const { contact } = content;
@@ -23,11 +23,11 @@ export function ProductOrderModal({ product, onClose }: { product: Product; onCl
   }, [onClose]);
 
   const handleSubmit = (e: FormEvent) => {
-    e.preventDefault(); // native form-action would submit off-origin — blocked by CSP, and not what we want anyway
+    e.preventDefault(); // native form-action would submit off-origin - blocked by CSP, and not what we want anyway
     const lines = [
       `היי, אשמח לרכוש: ${product.title} (${price.current})`,
       note.trim(),
-      name.trim() ? `— ${name.trim()}` : '',
+      name.trim() ? `- ${name.trim()}` : '',
     ].filter(Boolean);
     window.open(`${site.whatsapp}?text=${encodeURIComponent(lines.join('\n\n'))}`, '_blank', 'noopener,noreferrer');
     onClose();

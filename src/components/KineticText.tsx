@@ -12,7 +12,7 @@ type Props = {
 
 // Word-by-word "rise from a mask" reveal for headings. Each word sits in an
 // overflow-clipped box and lifts into view on a stagger when scrolled into
-// view — kinetic typography that still wraps and reflows like normal text
+// view - kinetic typography that still wraps and reflows like normal text
 // (words are inline-block, separated by real spaces). Falls back to plain text
 // when the flag is off, and to fully-visible words under reduced-motion.
 export function KineticText({ text, as, className, stagger = 58 }: Props) {

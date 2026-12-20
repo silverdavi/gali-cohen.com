@@ -3,7 +3,7 @@ import { content, site } from '../content';
 import { useMagnetic } from '../useMagnetic';
 
 // A warm, highlighted banner offering the free 30-minute intro call. Not part of
-// the numbered section index — it's a CTA moment, leading straight to WhatsApp.
+// the numbered section index - it's a CTA moment, leading straight to WhatsApp.
 export function FreeCall() {
   const { freeCall } = content;
   const magnetic = useMagnetic();

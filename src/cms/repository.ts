@@ -1,5 +1,5 @@
 // The only module that touches raw, Git-backed YAML. Everything here mirrors
-// exactly what's on disk (via @rollup/plugin-yaml, inlined at build time —
+// exactly what's on disk (via @rollup/plugin-yaml, inlined at build time -
 // there is no runtime fetch, so "repository" means "content source", not a
 // network client). `mappers.ts` turns these raw shapes into the domain types
 // in `types.ts`; nothing outside `src/cms/` should import from here directly.
@@ -61,7 +61,7 @@ export type RawWorkshop = RawPrice & {
   descHe: string;
   metaDescriptionHe?: string;
   image?: string;
-  /** 0–100. Where a wide photo should stay when a card crops it. 50 is center. */
+  /** 0-100. Where a wide photo should stay when a card crops it. 50 is center. */
   imageFocalX?: number;
   imageFocalY?: number;
   /** Detail page shows the whole photo instead of the wide cover crop. */

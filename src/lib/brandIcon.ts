@@ -20,10 +20,10 @@ export const BRAND_MAP: Record<string, Icon> = {
 
 export const isMailLabel = (key: string) => key === 'email' || key === 'mail' || key.includes('@');
 // A CMS entry can be labelled in free text (e.g. "קבוצת ווצאפ שקטה לעדכונים")
-// rather than the brand name — sniff the URL too so it still reads as WhatsApp.
+// rather than the brand name - sniff the URL too so it still reads as WhatsApp.
 export const isWhatsappLink = (url?: string) => !!url && /(whatsapp\.com|wa\.me)/i.test(url);
 
-/** Whether BrandIcon actually has a glyph for this label/url — check before
+/** Whether BrandIcon actually has a glyph for this label/url - check before
  * rendering a slot for it, so an unmapped label never becomes an empty circle. */
 export function hasBrandIcon(name: string, url?: string): boolean {
   const key = name.trim().toLowerCase();

@@ -4,7 +4,7 @@ import { getAllArticles, blogHeading } from '../cms/queries';
 import { formatDateHe } from '../lib/formatDate';
 
 // Home teaser: a compact article list (part of the combined "content" teaser
-// alongside podcast/videos) — full grid lives on /blog.
+// alongside podcast/videos) - full grid lives on /blog.
 export function BlogTeaser({ limit }: { limit?: number }) {
   const items = getAllArticles().slice(0, limit ?? 3);
   if (items.length === 0) return null;

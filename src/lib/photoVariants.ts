@@ -9,7 +9,6 @@ export const photoWidths: Record<string, number[]> = {
   "/photos/ecstatic-2.webp": [480, 960, 1536],
   "/photos/ecstatic-3.webp": [480, 960, 1536],
   "/photos/ecstatic-4.webp": [480, 960, 1536],
-  "/photos/ecstatic-5.webp": [480, 960, 1600],
   "/photos/ecstatic-6.webp": [480, 960, 1600],
   "/photos/gali-hero.webp": [480, 960],
   "/photos/hands.webp": [480, 960, 1400],
