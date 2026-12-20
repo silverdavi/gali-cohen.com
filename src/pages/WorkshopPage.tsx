@@ -17,9 +17,16 @@ import { NotFoundPage } from './NotFoundPage';
 function withBreaks(lines: string[]) {
   return lines.map((line, m) => (
     <span key={m}>
-      {line}
+      {isolateTimeRanges(line)}
       {m < lines.length - 1 && <br />}
     </span>
+  ));
+}
+
+// A bare "20:00-23:00" inside Hebrew flips to "23:00-20:00". Keep the range LTR.
+function isolateTimeRanges(line: string) {
+  return line.split(/(\d{1,2}:\d{2}-\d{1,2}:\d{2})/g).map((part, i) => (
+    /^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(part) ? <span key={i} dir="ltr">{part}</span> : part
   ));
 }
 
