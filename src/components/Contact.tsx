@@ -32,6 +32,7 @@ export function Contact({ titleAs: Title = 'h2' }: { titleAs?: 'h1' | 'h2' } = {
             </a>
           </aside>
         )}
+        <p className="contact-sub">{contact.sub}</p>
         <a
           className="btn btn-primary btn-whatsapp"
           href={whatsapp}
