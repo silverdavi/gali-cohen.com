@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { content, legal, site } from '../content';
 import { siteNav } from '../lib/siteNav';
 import { BrandIcon } from './BrandIcon';
@@ -6,6 +6,12 @@ import { hasBrandIcon } from '../lib/brandIcon';
 
 export function Footer() {
   const { profile, footer } = content;
+  const location = useLocation();
+  const scrollIfSamePage = (path: string) => {
+    const [base, hash] = path.split('#');
+    if (!hash || location.pathname !== (base || '/')) return;
+    document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   // A missing URL, or a label BrandIcon can't draw a glyph for, is skipped -
   // never a broken/blank icon.
   const socials = (site.socials ?? []).filter((s) => s.url && s.url.trim() && hasBrandIcon(s.label, s.url));
@@ -32,7 +38,7 @@ export function Footer() {
           hand-maintained second copy that can drift out of sync. */}
       <nav className="footer-sitemap" aria-label="מפת האתר">
         {siteNav.map((item) => (
-          <Link key={item.path} to={item.path}>{item.label}</Link>
+          <Link key={item.path} to={item.path} onClick={() => scrollIfSamePage(item.path)}>{item.label}</Link>
         ))}
       </nav>
       <nav className="footer-links" aria-label="מסמכים משפטיים">
