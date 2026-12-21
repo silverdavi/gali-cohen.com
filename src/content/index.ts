@@ -60,7 +60,7 @@ export type Content = {
     cta: string;
     whatsappText: string;
     hero: { src: string; alt: string };
-    gallery: { src: string; alt: string }[];
+    gallery: { src: string; alt: string; focalX?: number; focalY?: number }[];
   };
   profile: {
     name: string;
@@ -129,7 +129,7 @@ export type Content = {
     };
   };
   contact: {
-    line: string; sub: string; whatsapp: string; instagram: string;
+    line: string; sub: string; whatsapp: string; whatsappText?: string; instagram: string;
     formName: string; formNamePlaceholder: string;
     formMessage: string; formMessagePlaceholder: string;
     formSubmit: string; formNote: string;

@@ -114,6 +114,14 @@ export type RawWorkshopsFile = {
   upcomingTitleHe?: string;
   groupUrl?: string;
   groupLabelHe?: string;
+  groups?: {
+    titleHe: string;
+    introHe: string;
+    cardHe: string;
+    ctaHe: string;
+    whatsappTextHe: string;
+    options: string[];
+  };
   items: RawWorkshop[];
   /** Anonymous quotes shown on the listed workshop pages. */
   participantFeedback?: RawParticipantFeedback[];

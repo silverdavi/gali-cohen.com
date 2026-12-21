@@ -18,7 +18,7 @@ import { getHomepageConfig, getUpcomingWorkshops } from '../cms/queries';
 // first, portrait second) is the reading/tab order and is intentionally NOT
 // the same as the visual left-to-right order.
 export function Hero() {
-  const { profile, hero } = content;
+  const { profile, hero, aboutSection } = content;
   const showFreeCall = getHomepageConfig().contact.enabled;
   const nextWorkshop = getUpcomingWorkshops(1)[0];
   const workshopTo = nextWorkshop ? `/workshops/${nextWorkshop.slug}` : '/workshops';
@@ -35,7 +35,15 @@ export function Hero() {
               <p className="hero-audience">{hero.audienceLine}</p>
             </Reveal>
           )}
-          <Reveal delay={0.24}>
+          <Reveal delay={0.22}>
+            <div className="hero-bio">
+              {aboutSection.greeting && <p className="hero-bio-greeting">{aboutSection.greeting}</p>}
+              {aboutSection.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal delay={0.28}>
             <div className="hero-ctas">
               {(hero.ctaSecondary || hero.ctaPrimary) && (
                 <div className="hero-cta-row">

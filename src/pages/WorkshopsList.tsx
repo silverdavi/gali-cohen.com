@@ -3,7 +3,7 @@ import { Reveal } from '../components/Reveal';
 import { SectionHead } from '../components/SectionHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Cinemagraph } from '../components/Cinemagraph';
-import { getWorkshopsPageListing, workshopsHeading, workshopsGroup, formatWorkshopPrice } from '../cms/queries';
+import { getWorkshopsPageListing, workshopsHeading, workshopsGroup, workshopsGroups, formatWorkshopPrice } from '../cms/queries';
 import type { Workshop } from '../cms/types';
 import { formatTimeRange } from '../lib/formatDate';
 import { workshopWhatsappHref } from '../lib/workshopWhatsapp';
@@ -85,6 +85,16 @@ export function WorkshopsList() {
 
       {!featured && upcoming.length === 0 && (
         <p className="section-sub">כרגע אין אירועים מתוכננים.</p>
+      )}
+
+      {workshopsGroups && (
+        <Reveal delay={0.08}>
+          <Link className="groups-card" to="/workshops/groups-and-organizations">
+            <h2 className="groups-card-title">{workshopsGroups.title}</h2>
+            <p className="groups-card-text">{workshopsGroups.card}</p>
+            <span className="workshop-teaser-cta">לפרטים</span>
+          </Link>
+        </Reveal>
       )}
 
       {workshopsGroup && (

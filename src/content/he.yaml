@@ -62,7 +62,7 @@ profile:
 hero:
   tagline: מטפלת ומלווה נשים וזוגות בתהליכי עומק
   audienceLine: מנחת סדנאות תנועה, אקסטטיק דאנס, מדיטציות, נשימה קשובה ועוד.
-  ctaPrimary: להרשמה לסדנה ב-18.2
+  ctaPrimary: מיינדפול-דאנס לזוגות - 18.2
   ctaSecondary: ליצירת קשר
   ctaTantra: לתיאום סדנת טנטרה פרטית לזוגות
   freeCallCta: שיחת היכרות חינם
@@ -90,10 +90,38 @@ lecture:
     src: /photos/lecture-3.webp
     alt: גלי במופע על הבמה. צילום Tomer Gilat
   gallery:
-    - src: /photos/lecture-1.webp
-      alt: גלי עם אישה על במה מוארת באדום
-    - src: /photos/lecture-2.webp
-      alt: גלי מחייכת, דיוקן קרוב באור חם
+    - src: /photos/lecture-goat.webp
+      alt: גלי מחבקת עז
+      focalX: 68
+      focalY: 22
+    - src: /photos/lecture-balula.webp
+      alt: גלי מחבקת את הכלבה בלולה על הספה
+      focalX: 48
+      focalY: 46
+    - src: /photos/lecture-yoga.webp
+      alt: גלי בתנוחת יוגה בחוץ
+      focalX: 38
+      focalY: 42
+    - src: /photos/lecture-panel.webp
+      alt: גלי מדברת בפאנל עם מיקרופון
+      focalX: 34
+      focalY: 48
+    - src: /photos/lecture-bw-dance.webp
+      alt: דיוקן תנועה בשחור-לבן של גלי
+      focalX: 48
+      focalY: 38
+    - src: /photos/lecture-thermos.webp
+      alt: גלי מחייכת עם תרמוס במגדל תצפית
+      focalX: 32
+      focalY: 36
+    - src: /photos/lecture-upsidedown.webp
+      alt: גלי מחייכת הפוכה מתחת לעצים זהובים
+      focalX: 30
+      focalY: 82
+    - src: /photos/lecture-portrait.webp
+      alt: דיוקן של גלי בחוץ עם שיער מתולתל
+      focalX: 34
+      focalY: 32
 band:
   photo: /photos/dance-circle.webp
   caption: מעגל תנועה בחוץ · סדנה בטבע
@@ -187,8 +215,9 @@ freeCall:
   note: בלי עלות ובלי התחייבות
 contact:
   line: בואו נדבר
-  sub: אפשר לכתוב לי כאן, או לפתוח ישר שיחה בוואטסאפ.
+  sub: אפשר לפתוח ישר שיחה בוואטסאפ.
   whatsapp: וואטסאפ
+  whatsappText: היי גלי, אשמח ליצור קשר
   formName: שם
   formNamePlaceholder: איך קוראים לך
   formMessage: הודעה

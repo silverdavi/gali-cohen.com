@@ -258,6 +258,12 @@ async function main() {
         description: inheritedHubDescription,
         sitemap: q.getAllWorkshops().length > 0,
       },
+      ...(q.workshopsGroups ? [{
+        path: '/workshops/groups-and-organizations',
+        title: `${q.workshopsGroups.title} · גלי גאולה כהן`,
+        description: q.workshopsGroups.intro,
+        sitemap: true,
+      }] : []),
       ...(sectionOn('podcast') ? [{
         path: '/podcast',
         title: `${q.podcastHeading.title} · גלי גאולה כהן`,

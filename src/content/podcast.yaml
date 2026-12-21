@@ -20,7 +20,37 @@ shows:
     platformLinks:
       - label: YouTube
         url: https://www.youtube.com/playlist?list=PLOAxVmCoEmZPoIH-PkdlY8ASoxIiS-mKL
-    episodes: []
+    episodes:
+      - slug: episode-1
+        titleHe: פרק 1 - על מיניות מקודשת, אמונה ואייוואסקה עם חרדים
+        descHe: "היכרות עם טל וגלי וסיפור המסע שלהן: ילדות בחברה החרדית, חרם, עבודה בחשפנות, מרחיבי תודעה וטראומות, ועד להפיכתן למנחות, מטפלות ומרצות."
+        youtubeVideoId: Fhh06rsPs_c
+        coverImage: https://i.ytimg.com/vi/Fhh06rsPs_c/hqdefault.jpg
+      - slug: episode-2
+        titleHe: פרק 2 - עמוס סילבר (מייסד טלגראס)
+        descHe: "עמוס סילבר מספר את סיפור חייו: העבר החרדי, רגעי משבר, היחסים עם אבא והמשפחה, קנאביס, יחסים ומיניות מזווית אחרת."
+        youtubeVideoId: fKjCfF3vZtE
+        coverImage: https://i.ytimg.com/vi/fKjCfF3vZtE/hqdefault.jpg
+      - slug: episode-3
+        titleHe: פרק 3 - נוי חריף
+        descHe: שיחה עם נוי חריף, כוכבת אונליפאנס ומדריכת טרילותרפיה - פרק מרתק שנגע בהרבה נושאים.
+        youtubeVideoId: oUk5e4NQkdg
+        coverImage: https://i.ytimg.com/vi/oUk5e4NQkdg/hqdefault.jpg
+      - slug: episode-4
+        titleHe: "פרק 4 - יציאת מצרים: מקשר רעיל לזוגיות בריאה"
+        descHe: מה הופך קשר ללא בריא, איך לזהות דגלים אדומים (כולל נרקיסיזם), ואיך נראית זוגיות בריאה. על גבולות והקשבה פנימית בתוך זוגיות.
+        youtubeVideoId: DfEtQUfocGg
+        coverImage: https://i.ytimg.com/vi/DfEtQUfocGg/hqdefault.jpg
+      - slug: episode-5
+        titleHe: "פרק 5 - שלומית שפרבר: ריפוי כאבים ביחסים, תנועה ויהדות עכשווית"
+        descHe: "עם שלומית שפרבר, מטפלת מינית וחוקרת מיניות, טראומה והחלמה: ריפוי כאבים וטראומות מיניות דרך חיבור והקשבה לגוף ותנועה, ומבט מרענן על יהדות עכשווית."
+        youtubeVideoId: FYfix6HcxIA
+        coverImage: https://i.ytimg.com/vi/FYfix6HcxIA/hqdefault.jpg
+      - slug: episode-6
+        titleHe: פרק 6 - סקסי מאמא עם נגה שביט
+        descHe: עם נגה שביט, מטפלת גוף-נפש ומומחית לבריאות נשים טבעית, על נושאים לא מספיק מדוברים כמו הריון, פריון, חרדה ודיכאון - ברגישות ובגובה העיניים.
+        youtubeVideoId: 6GfQjIe4HCs
+        coverImage: https://i.ytimg.com/vi/6GfQjIe4HCs/hqdefault.jpg
   # enabled: false מסתיר תוכנית בלי למחוק אותה. הכתובת הישנה חוזרת ל-/podcast.
   # כשיש פרקים: enabled: true (או מוחקים את השורה).
   - slug: uvacharta-bachaim

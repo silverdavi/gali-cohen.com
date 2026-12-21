@@ -42,7 +42,18 @@ export function PodcastShowPage() {
                 {ep.publishedDate && <p className="event-meta">{ep.publishedDate}</p>}
                 <p className="event-desc">{ep.desc}</p>
               </div>
-              <Link className="event-cta" to={`/podcast/${show.slug}/${ep.slug}`}>{podcastHeading.cta}</Link>
+              {ep.youtubeVideoId ? (
+                <a
+                  className="event-cta"
+                  href={`https://www.youtube.com/watch?v=${ep.youtubeVideoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  לצפייה ביוטיוב
+                </a>
+              ) : (
+                <Link className="event-cta" to={`/podcast/${show.slug}/${ep.slug}`}>{podcastHeading.cta}</Link>
+              )}
             </article>
           ))}
         </div>
