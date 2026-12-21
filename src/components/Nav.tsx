@@ -28,7 +28,17 @@ export function Nav() {
   // once every section is its own page rather than a scroll stop on one long
   // page.
   const items = siteNav;
-  const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(`${path}/`);
+  const isActive = (path: string) => {
+    const base = path.split('#')[0] || '/';
+    if (path.includes('#')) return location.pathname === base && location.hash === `#${path.split('#')[1]}`;
+    if (base === '/') return location.pathname === '/' && location.hash !== '#top';
+    return location.pathname === base || location.pathname.startsWith(`${base}/`);
+  };
+  const scrollIfSamePage = (path: string) => {
+    const [base, hash] = path.split('#');
+    if (!hash || location.pathname !== (base || '/')) return;
+    document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -75,7 +85,7 @@ export function Nav() {
         {/* Desktop-only index (hidden ≤880px via CSS - the drawer covers phones). */}
         <div className="nav-index">
           {items.map((it) => (
-            <Link key={it.path} to={it.path} className={`nav-item${isActive(it.path) ? ' is-active' : ''}`}>
+            <Link key={it.path} to={it.path} className={`nav-item${isActive(it.path) ? ' is-active' : ''}`} onClick={() => scrollIfSamePage(it.path)}>
               <span className="nav-label">{it.label}</span>
               {features.navWaves && (
                 <span className="nav-wave" aria-hidden>
@@ -122,7 +132,10 @@ export function Nav() {
             <Link
               to={it.path}
               className={`drawer-item${isActive(it.path) ? ' is-active' : ''}`}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                scrollIfSamePage(it.path);
+                setOpen(false);
+              }}
               tabIndex={open ? 0 : -1}
             >
               <span className="drawer-label">{it.label}</span>
