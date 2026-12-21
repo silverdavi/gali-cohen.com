@@ -4,6 +4,7 @@ import { Home } from './pages/Home';
 import { ServicesHub } from './pages/ServicesHub';
 import { ServiceCategoryPage } from './pages/ServiceCategoryPage';
 import { WorkshopsList } from './pages/WorkshopsList';
+import { GroupsWorkshopsPage } from './pages/GroupsWorkshopsPage';
 import { LecturesPage } from './pages/LecturesPage';
 import { WorkshopPage } from './pages/WorkshopPage';
 import { AboutPage } from './pages/AboutPage';
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="services/workshops-format" element={<Navigate to="/workshops" replace />} />
           <Route path="services/:categorySlug" element={<ServiceCategoryPage />} />
           <Route path="workshops" element={<WorkshopsList />} />
+          <Route path="workshops/groups-and-organizations" element={<GroupsWorkshopsPage />} />
           <Route path="lectures" element={<LecturesPage />} />
           <Route path="workshops/:slug" element={<WorkshopPage />} />
           <Route path="about" element={<AboutPage />} />

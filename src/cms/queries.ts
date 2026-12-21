@@ -39,6 +39,16 @@ export const storeOrderForm: OrderForm = {
 export const workshopsGroup = workshopsRaw.groupUrl?.trim()
   ? { url: workshopsRaw.groupUrl.trim(), label: workshopsRaw.groupLabelHe ?? '' }
   : null;
+export const workshopsGroups = workshopsRaw.groups
+  ? {
+      title: workshopsRaw.groups.titleHe,
+      intro: workshopsRaw.groups.introHe,
+      card: workshopsRaw.groups.cardHe,
+      cta: workshopsRaw.groups.ctaHe,
+      whatsappText: workshopsRaw.groups.whatsappTextHe,
+      options: workshopsRaw.groups.options ?? [],
+    }
+  : null;
 
 // --- services -----------------------------------------------------------------
 export const getAllServiceCategories = (): ServiceCategory[] => serviceCategories;

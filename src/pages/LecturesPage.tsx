@@ -55,6 +55,7 @@ export function LecturesPage() {
                   {...photoSources(photo.src)}
                   alt={photo.alt}
                   sizes="(max-width: 880px) 46vw, 340px"
+                  style={photo.focalX != null ? { objectPosition: `${photo.focalX}% ${photo.focalY ?? 50}%` } : undefined}
                 />
               </figure>
             ))}
