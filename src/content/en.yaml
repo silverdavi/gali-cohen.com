@@ -87,6 +87,17 @@ aboutSection:
       value: Tel Aviv clinic · workshops countrywide
     - label: Languages
       value: Hebrew · English
+  sections:
+    - title: Nice to meet you
+      photo: /photos/about-nice-to-meet.webp
+      photoAlt: Gali sitting on a lookout at sunset, smiling
+      shape: portrait
+      blocks:
+        - type: paragraph
+          text: Placeholder about copy.
+  closing:
+    love: With love,
+    name: Gali Geula
 
 storySection:
   label: The talk

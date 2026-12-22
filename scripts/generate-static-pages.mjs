@@ -242,8 +242,13 @@ async function main() {
       },
       {
         path: '/about',
-        title: `${content.aboutSection.title} · גלי גאולה כהן`,
-        description: plain(content.aboutSection.paragraphs[0]).slice(0, 160),
+        title: `${content.aboutSection.sections[0]?.title ?? content.aboutSection.title} · גלי גאולה כהן`,
+        description: plain(
+          content.aboutSection.sections[0]?.blocks.find((block) => block.type === 'paragraph')?.text
+            ?? content.aboutSection.paragraphs[0],
+        ).slice(0, 160),
+        image: content.aboutSection.sections[0]?.photo,
+        imageAlt: content.aboutSection.sections[0]?.photoAlt,
         sitemap: true,
       },
       {

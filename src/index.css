@@ -1325,6 +1325,65 @@ video.band-photo { display: block; }
   z-index: -1;
 }
 .about-text p { margin: 0 0 var(--s-4); max-width: var(--measure-body); }
+/* /about: four headed chapters. Photos keep their native aspect so faces and
+   bodies stay fully visible - no cover-crop. */
+.about-page { padding-bottom: var(--s-8); }
+.about-chapter { margin-top: var(--s-8); }
+.about-chapter:first-of-type { margin-top: var(--s-5); }
+.about-chapter + .about-chapter {
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--rule);
+}
+.about-chapter .section-head { margin-bottom: var(--s-5); }
+.about-chapter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  column-gap: var(--s-7);
+  row-gap: var(--s-6);
+  align-items: start;
+}
+.about-chapter.is-landscape .about-chapter-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.about-chapter.is-flip .about-chapter-copy { order: 2; }
+.about-chapter.is-flip .about-chapter-photo { order: 1; }
+.about-chapter-photo { margin: 0; }
+.about-chapter-photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(78vh, 680px);
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  filter: sepia(0.12) saturate(0.9) hue-rotate(-8deg) contrast(1.02);
+}
+.about-chapter.is-landscape .about-chapter-photo img {
+  width: 100%;
+  max-height: none;
+}
+.about-chapter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin: var(--s-2) 0 var(--s-5);
+}
+.about-chapter-actions .btn {
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+}
+.about-closing {
+  margin: var(--s-8) 0 0;
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--rule);
+  font-family: var(--display);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink);
+}
 .about-facts { border-top: 1px solid var(--rule); }
 .fact {
   display: flex;
@@ -3133,6 +3192,18 @@ button.article {
   .hero-photo { max-width: 220px; margin-inline: auto; }
   .practice { gap: var(--s-3); padding: var(--s-6) 0; }
   .practice-photo { aspect-ratio: auto; height: 200px; border-radius: 16px; order: -1; }
+  .about-chapter-grid,
+  .about-chapter.is-landscape .about-chapter-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-chapter.is-flip .about-chapter-copy,
+  .about-chapter-copy { order: 2; }
+  .about-chapter.is-flip .about-chapter-photo,
+  .about-chapter-photo { order: 1; }
+  .about-chapter-photo img { max-height: min(70vh, 560px); }
+  .about-chapter.is-landscape .about-chapter-photo img { max-height: none; }
+  .about-chapter-actions { flex-direction: column; align-items: stretch; }
+  .about-chapter-actions .btn { width: 100%; }
   .hide-sm { display: none; }
   /* the numbered index collapses on phones; brand + CTA + burger carry the bar */
   .nav-index { display: none; }
