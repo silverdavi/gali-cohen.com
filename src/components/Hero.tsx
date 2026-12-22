@@ -35,6 +35,11 @@ export function Hero() {
               <p className="hero-audience">{hero.audienceLine}</p>
             </Reveal>
           )}
+          {hero.valuesLine && (
+            <Reveal delay={0.2}>
+              <p className="hero-values">{hero.valuesLine}</p>
+            </Reveal>
+          )}
           <Reveal delay={0.22}>
             <div className="hero-bio">
               {aboutSection.greeting && <p className="hero-bio-greeting">{aboutSection.greeting}</p>}
