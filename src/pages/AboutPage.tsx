@@ -33,13 +33,16 @@ export function AboutPage() {
                 {section.blocks.map((block, blockIndex) => {
                   if (block.type === 'buttons') {
                     return (
-                      <div className="about-chapter-actions" key={`buttons-${blockIndex}`}>
-                        {block.items.map((item) => (
-                          <Link className="btn btn-ghost" to={item.to} key={item.to}>
-                            {item.label}
-                          </Link>
+                      <p className="about-chapter-actions" key={`buttons-${blockIndex}`}>
+                        {block.items.map((item, itemIndex) => (
+                          <span key={item.to}>
+                            {itemIndex > 0 && <span className="about-chapter-sep" aria-hidden="true"> | </span>}
+                            <Link className="about-chapter-link" to={item.to}>
+                              {item.label}
+                            </Link>
+                          </span>
                         ))}
-                      </div>
+                      </p>
                     );
                   }
                   return <p key={block.text.slice(0, 32)}>{block.text}</p>;
