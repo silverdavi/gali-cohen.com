@@ -31,7 +31,7 @@ export function Nav() {
   const isActive = (path: string) => {
     const base = path.split('#')[0] || '/';
     if (path.includes('#')) return location.pathname === base && location.hash === `#${path.split('#')[1]}`;
-    if (base === '/') return location.pathname === '/' && location.hash !== '#top';
+    if (base === '/') return location.pathname === '/';
     return location.pathname === base || location.pathname.startsWith(`${base}/`);
   };
   const scrollIfSamePage = (path: string) => {

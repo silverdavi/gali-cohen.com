@@ -10,7 +10,7 @@ type NavItem = { path: string; label: string; visible: boolean };
 
 const ITEMS: NavItem[] = [
   { path: '/', label: content.nav.home, visible: true },
-  { path: '/#top', label: content.nav.about, visible: true },
+  { path: '/about', label: content.nav.about, visible: true },
   { path: '/services', label: content.nav.services, visible: true },
   { path: '/workshops', label: content.nav.events, visible: getAllWorkshops().length > 0 },
   { path: '/lectures', label: content.nav.lectures, visible: true },

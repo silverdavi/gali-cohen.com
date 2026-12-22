@@ -7,6 +7,7 @@ import { WorkshopsList } from './pages/WorkshopsList';
 import { GroupsWorkshopsPage } from './pages/GroupsWorkshopsPage';
 import { LecturesPage } from './pages/LecturesPage';
 import { WorkshopPage } from './pages/WorkshopPage';
+import { AboutPage } from './pages/AboutPage';
 import { BlogList } from './pages/BlogList';
 import { ArticlePage } from './pages/ArticlePage';
 import { PodcastShows } from './pages/PodcastShows';
@@ -43,7 +44,7 @@ export default function App() {
           <Route path="workshops/groups-and-organizations" element={<GroupsWorkshopsPage />} />
           <Route path="lectures" element={<LecturesPage />} />
           <Route path="workshops/:slug" element={<WorkshopPage />} />
-          <Route path="about" element={<Navigate to="/" replace />} />
+          <Route path="about" element={<AboutPage />} />
           <Route path="blog" element={sectionEnabled('blog') ? <BlogList /> : <Navigate to="/" replace />} />
           <Route path="blog/:slug" element={sectionEnabled('blog') ? <ArticlePage /> : <Navigate to="/" replace />} />
           <Route path="podcast" element={sectionEnabled('podcast') ? <PodcastShows /> : <Navigate to="/" replace />} />
