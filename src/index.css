@@ -620,6 +620,7 @@ main { position: relative; z-index: 1; } /* content rides above the light field 
   margin: 0;
   width: 100%;
   max-width: 34ch;
+  margin-inline: auto;
   text-align: center;
 }
 .hero-values {
