@@ -577,47 +577,59 @@ main { position: relative; z-index: 1; } /* content rides above the light field 
 }
 .hero-copy {
   direction: rtl;   /* Hebrew flows correctly again inside the LTR-ordered grid */
-  text-align: right; /* explicit, not `start` (which would mean left under direction:ltr) */
+  text-align: center;
   max-width: 560px;
   /* spacing between the stacked lines below comes entirely from this gap -
      no element sets its own margin-bottom, per Gali's instruction. */
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
+  align-items: center;
+  gap: var(--s-3);
 }
+.hero-copy > * { width: 100%; }
 /* Hero name: --fs-display (see :root), scaled down further here to match the
    smaller portrait (clamp(40px,3.6vw,56px), ~75% of the token's own range) -
    1-2 lines, tight leading. All spacing in this column comes from
    .hero-copy's own `gap` (see above) - nothing below sets margin-bottom. */
 .hero-name {
   font-family: var(--display);
-  font-size: calc(clamp(40px, 3.6vw, 56px) * var(--a11y-font-scale, 1));
-  line-height: 1.03;
+  font-size: calc(clamp(44px, 4.2vw, 62px) * var(--a11y-font-scale, 1));
+  line-height: 1.08;
   letter-spacing: -0.01em;
   color: var(--ink);
   margin: 0;
+  width: 100%;
+  text-align: center;
 }
 /* the emotional line - large and warm, the page's "voice" */
 .hero-tagline {
   font-family: var(--sans);
-  font-size: calc(clamp(18px, 1.5vw, 22px) * var(--a11y-font-scale, 1));
-  line-height: 1.35;
+  font-size: calc(clamp(20px, 1.7vw, 24px) * var(--a11y-font-scale, 1));
+  line-height: 1.4;
   font-weight: 600;
   color: var(--accent-deep);
   margin: 0;
+  width: 100%;
+  text-align: center;
 }
 .hero-audience {
-  font-size: calc(clamp(15px, 1.1vw, 17px) * var(--a11y-font-scale, 1));
+  font-size: calc(clamp(16.5px, 1.25vw, 19px) * var(--a11y-font-scale, 1));
   font-weight: 600;
+  line-height: 1.55;
   color: var(--body);
   margin: 0;
+  width: 100%;
+  max-width: 34ch;
+  text-align: center;
 }
 .hero-values {
-  font-size: calc(clamp(14px, 1vw, 16px) * var(--a11y-font-scale, 1));
+  font-size: calc(clamp(15px, 1.1vw, 17px) * var(--a11y-font-scale, 1));
   letter-spacing: 0.02em;
   color: var(--mute); /* muted warm brown, not --faint - see the hero
                           background's checked contrast margins above */
   margin: 0;
+  width: 100%;
+  text-align: center;
 }
 .hero-ctas {
   display: flex;
@@ -631,7 +643,9 @@ main { position: relative; z-index: 1; } /* content rides above the light field 
 .hero-ctas-stacked {
   align-items: stretch;
   gap: var(--s-3);
+  width: 100%;
   max-width: 22rem;
+  margin-inline: auto;
 }
 .hero-ctas-stacked .btn {
   justify-content: center;
@@ -3108,7 +3122,7 @@ button.article {
      mobile opens with the portrait, then the name and the rest */
   .hero-container { grid-template-columns: 1fr; row-gap: var(--s-6); }
   .hero-portrait-col { order: -1; }
-  .hero-copy { max-width: none; }
+  .hero-copy { max-width: none; width: 100%; }
   .hero-ctas-stacked { max-width: none; }
   .hero-ctas-stacked .btn {
     padding: 13px 18px;
