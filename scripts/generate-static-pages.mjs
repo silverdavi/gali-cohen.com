@@ -266,7 +266,7 @@ async function main() {
       }] : []),
       ...(sectionOn('podcast') ? [{
         path: '/podcast',
-        title: `${q.podcastHeading.title} · גלי גאולה כהן`,
+        title: `${content.nav.podcast} · גלי גאולה כהן`,
         description: q.podcastHeading.sub,
         sitemap: q.getAllShows().length > 0,
       }] : []),

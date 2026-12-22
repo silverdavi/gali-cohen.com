@@ -46,7 +46,7 @@ export type Content = {
   nav: {
     practices: string; circles: string; about: string; story: string;
     pricing: string; events: string; shop: string; cta: string; skip: string;
-    services: string; faq: string; blog: string; podcast: string;
+    services: string; women: string; couples: string; faq: string; blog: string; podcast: string;
     words: string; contact: string; menu: string; close: string; home: string;
     lectures: string;
   };
@@ -73,11 +73,12 @@ export type Content = {
     tagline: string;
     audienceLine: string;
     valuesLine?: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-    /** Outline button under the hero pair. Links to the private tantra workshop. */
-    ctaTantra?: string;
-    /** WhatsApp intro-call button. Rendered only while homepage.contact.enabled. */
+    ctaAbout: string;
+    ctaWomen: string;
+    ctaCouples: string;
+    ctaWorkshops: string;
+    ctaContact: string;
+    /** WhatsApp intro-call button. Kept in content while homepage.contact.enabled is false. */
     freeCallCta?: string;
     scroll: string;
     photo: string;

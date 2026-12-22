@@ -612,25 +612,6 @@ main { position: relative; z-index: 1; } /* content rides above the light field 
   color: var(--body);
   margin: 0;
 }
-.hero-bio {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  margin-top: var(--s-3);
-  max-width: 46ch;
-}
-.hero-bio-greeting {
-  margin: 0;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.55;
-}
-.hero-bio p {
-  margin: 0;
-  color: var(--body);
-  font-size: calc(clamp(15px, 1.05vw, 16.5px) * var(--a11y-font-scale, 1));
-  line-height: 1.7;
-}
 .hero-values {
   font-size: calc(clamp(14px, 1vw, 16px) * var(--a11y-font-scale, 1));
   letter-spacing: 0.02em;
@@ -647,17 +628,15 @@ main { position: relative; z-index: 1; } /* content rides above the light field 
   margin-top: var(--s-4); /* the one extra beat of space, before the CTAs -
                               margin-top, not -bottom */
 }
-/* Top row, RTL: contact first (right), December signup to its left.
-   The tantra button is the single pill on the row below. */
-.hero-cta-row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: nowrap;
+.hero-ctas-stacked {
+  align-items: stretch;
   gap: var(--s-3);
-  width: auto;
-  max-width: 100%;
+  max-width: 22rem;
+}
+.hero-ctas-stacked .btn {
+  justify-content: center;
+  width: 100%;
+  text-align: center;
 }
 .btn {
   display: inline-flex;
@@ -683,18 +662,6 @@ main { position: relative; z-index: 1; } /* content rides above the light field 
    box-sizing) - trimmed 1px off each side so both CTAs render the same
    height, as asked. */
 .hero-ctas .btn-ghost { padding-block: 14px; }
-.hero-cta-row .btn { white-space: nowrap; }
-@media (max-width: 420px) {
-  .hero-cta-row { flex-wrap: wrap; }
-  .hero-cta-row .btn { white-space: normal; }
-}
-.hero-cta-tantra {
-  align-self: flex-start;
-  max-width: 100%;
-  white-space: normal;
-  text-align: center;
-  height: auto;
-}
 
 /* --- Hero photo: Gali's portrait in a rounded frame. The zoom stays centered
    so the top of her head is not pushed out of the frame. ------------------- */
@@ -2332,6 +2299,14 @@ html.a11y-stop-motion *::after {
 .content-teaser-group { margin-top: var(--header-gap); }
 .content-teaser-group + .content-teaser-group { margin-top: var(--s-8); }
 .content-teaser-heading { font-family: var(--display); font-weight: 700; font-size: var(--fs-h3); color: var(--ink); margin: 0 0 var(--s-4); }
+.content-block { margin-top: var(--s-7); }
+.content-block-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  color: var(--ink);
+  margin: 0 0 var(--s-4);
+}
 .article-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: var(--s-3); }
 .episode-grid {
   display: grid;
@@ -2725,7 +2700,7 @@ html.a11y-stop-motion *::after {
   border-bottom: 1px solid var(--rule);
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(24px, 4.4vw, 32px);
+  font-size: clamp(20px, 5.2vw, 28px);
   line-height: 1.1;
   color: var(--ink);
   transition: color .25s ease, transform .35s cubic-bezier(0.22, 0.61, 0.36, 1), border-color .25s ease;
@@ -3134,18 +3109,12 @@ button.article {
   .hero-container { grid-template-columns: 1fr; row-gap: var(--s-6); }
   .hero-portrait-col { order: -1; }
   .hero-copy { max-width: none; }
-  /* Keep contact and the December signup on one row. Slightly smaller type
-     so both labels fit beside each other; the tantra pill can wrap. */
-  .hero-cta-row { gap: 8px; }
-  .hero-ctas .hero-cta-row .btn {
-    padding: 12px 14px;
-    font-size: 13px;
+  .hero-ctas-stacked { max-width: none; }
+  .hero-ctas-stacked .btn {
+    padding: 13px 18px;
+    font-size: 15px;
   }
-  .hero-ctas .hero-cta-row .btn-ghost { padding-block: 11px; }
-  .hero-ctas .hero-cta-tantra {
-    padding: 11px 16px;
-    font-size: 13px;
-  }
+  .hero-ctas-stacked .btn-ghost { padding-block: 12px; }
   .hero-photo { max-width: 220px; margin-inline: auto; }
   .practice { gap: var(--s-3); padding: var(--s-6) 0; }
   .practice-photo { aspect-ratio: auto; height: 200px; border-radius: 16px; order: -1; }
@@ -3168,8 +3137,11 @@ button.article {
     position: absolute;
     left: 50%;
     width: max-content;
+    max-width: min(72vw, 860px);
     transform: translateX(-50%);
+    gap: var(--s-4);
   }
+  .nav-label { font-size: 12px; letter-spacing: 0.01em; }
   .nav-burger { display: none; }
 
   /* desktop only - mobile keeps its own padding-bottom below the stacked

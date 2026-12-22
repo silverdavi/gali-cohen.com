@@ -1,7 +1,8 @@
 import { Navigate, useParams } from 'react-router-dom';
-import { getEpisode, getShowBySlug, podcastHeading } from '../cms/queries';
+import { getEpisode, getShowBySlug } from '../cms/queries';
 import { videoIdToEmbedUrl } from '../lib/youtube';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { content } from '../content';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -23,7 +24,7 @@ export function PodcastEpisodePage() {
     <div className="container legal-container">
       <Breadcrumbs
         items={[
-          { label: podcastHeading.title, path: '/podcast' },
+          { label: content.nav.podcast, path: '/podcast' },
           { label: show.name, path: `/podcast/${show.slug}` },
           { label: episode.title },
         ]}
