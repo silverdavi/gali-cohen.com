@@ -1,7 +1,6 @@
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { SiteLayout } from './pages/SiteLayout';
 import { Home } from './pages/Home';
-import { ServicesHub } from './pages/ServicesHub';
 import { ServiceCategoryPage } from './pages/ServiceCategoryPage';
 import { WorkshopsList } from './pages/WorkshopsList';
 import { GroupsWorkshopsPage } from './pages/GroupsWorkshopsPage';
@@ -36,7 +35,8 @@ export default function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<Home />} />
-          <Route path="services" element={<ServicesHub />} />
+          {/* Old hub page. Category URLs under /services/:slug stay live. */}
+          <Route path="services" element={<Navigate to="/" replace />} />
           <Route path="services/workshops-format" element={<Navigate to="/workshops" replace />} />
           <Route path="services/:categorySlug" element={<ServiceCategoryPage />} />
           <Route path="workshops" element={<WorkshopsList />} />

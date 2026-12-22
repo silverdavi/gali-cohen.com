@@ -23,7 +23,7 @@ export function ServiceCategoryPage() {
 
   return (
     <div className="container page">
-      <Breadcrumbs items={[{ label: content.nav.services, path: '/services' }, { label: category.title }]} />
+      <Breadcrumbs items={[{ label: category.title }]} />
       <SectionHead
         label={content.nav.services}
         title={category.title}

@@ -22,8 +22,6 @@ export { isExternal } from './mappers';
 
 // --- headings ---------------------------------------------------------------
 export const servicesHeading = mapHeading(servicesRaw.heading);
-/** Opening paragraphs on the תהליכים אישיים page, above the category cards. */
-export const servicesIntro: string[] = servicesRaw.introHe ?? [];
 export const workshopsHeading = mapHeading(workshopsRaw.heading);
 export const upcomingWorkshopsTitle = (workshopsRaw.upcomingTitleHe ?? '').trim();
 export const podcastHeading = mapHeading(podcastRaw.heading);
