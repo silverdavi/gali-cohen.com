@@ -36,7 +36,9 @@ const escapeAttr = (s) => String(s ?? '').replace(/"/g, '&quot;').replace(/</g, 
 const escapeHtml = (s) => String(s ?? '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function injectHead(template, route) {
-  const fullUrl = `${SITE_URL}${route.path}/`;
+  const fullUrl = route.canonical
+    ? (route.canonical === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.canonical}/`)
+    : `${SITE_URL}${route.path}/`;
   const imageUrl = route.image
     ? (route.image.startsWith('http') ? route.image : `${SITE_URL}${route.image}`)
     : `${SITE_URL}/og-v2.jpg`;
@@ -227,8 +229,8 @@ async function main() {
     // Pages redirects /services to /services/ (because child pages exist) and
     // then 404s. Each one gets the same title the React page sets after JS.
     const plain = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
-    // Services and workshops publish no subtitle of their own, so they keep
-    // the description they already had.
+    // Workshops publish no subtitle of their own, so they keep the
+    // description they already had.
     const inheritedHubDescription =
       'מטפלת ומלווה נשים וזוגות בתל אביב. ליווי אישי, תהליך זוגי, וסדנאות - מיינדפול דאנס לזוגות, תנועה, מדיטציה ונשימה.';
     const hubs = [
@@ -252,10 +254,13 @@ async function main() {
         sitemap: true,
       },
       {
+        // Keep a real /services/index.html so GitHub Pages does not 404 the
+        // directory URL. The React route redirects visitors to the homepage.
         path: '/services',
-        title: `${q.servicesHeading.title} · גלי גאולה כהן`,
-        description: q.servicesHeading.sub || inheritedHubDescription,
-        sitemap: true,
+        title: content.meta.title,
+        description: content.meta.description,
+        canonical: '/',
+        sitemap: false,
       },
       {
         path: '/workshops',
