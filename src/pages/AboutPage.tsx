@@ -1,79 +1,70 @@
+import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import { SectionHead } from '../components/SectionHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { Cinemagraph } from '../components/Cinemagraph';
 import { content } from '../content';
-import { clipFor } from '../clips';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 import { photoSources } from '../lib/photo';
-import { features } from '../features';
 
-// Full about page: the home teaser's photo + paragraphs + facts, folding in
-// the personal-story lecture content (Story.tsx used to be its own section,
-// gated by showStory - it reads naturally as the deeper half of "who she is").
+function firstParagraph(blocks: (typeof content.aboutSection.sections)[number]['blocks']) {
+  const block = blocks.find((item) => item.type === 'paragraph');
+  return block && block.type === 'paragraph' ? block.text : '';
+}
+
+// Full about page: four headed chapters, each with its own photo, so the
+// longer bio is not one unbroken block of text.
 export function AboutPage() {
-  const { aboutSection, storySection } = content;
-  useDocumentMeta(`${aboutSection.title} · גלי גאולה כהן`, aboutSection.paragraphs[0]?.slice(0, 160));
+  const { aboutSection } = content;
+  const lead = firstParagraph(aboutSection.sections[0]?.blocks ?? []);
+  useDocumentMeta(`${aboutSection.sections[0]?.title ?? aboutSection.title} · גלי גאולה כהן`, lead.slice(0, 160));
 
   return (
-    <div className="container page">
+    <div className="container page about-page">
       <Breadcrumbs items={[{ label: content.nav.about }]} />
-      <SectionHead label={aboutSection.label} title={aboutSection.title} as="h1" />
-      <div className="about-grid">
-        <Reveal delay={0.06} className="col-main">
-          <div className="about-text">
-            {aboutSection.greeting && <p className="about-greeting">{aboutSection.greeting}</p>}
-            {aboutSection.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal delay={0.12} className="col-side">
-          <div>
-            <Cinemagraph
-              className="about-photo"
-              src={aboutSection.photo}
-              clip={clipFor(aboutSection.photo)}
-              alt={aboutSection.photoAlt}
-            />
-            {aboutSection.facts.length > 0 && (
-              <div className="about-facts">
-                {aboutSection.facts.map((f) => (
-                  <div className="fact" key={f.label}>
-                    <span className="fact-label">{f.label}</span>
-                    <span className="fact-value">{f.value}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </Reveal>
-      </div>
-
-      {features.showStory && (
-        <div className="section story-embed">
-          <SectionHead label={storySection.label} title={storySection.title} sub={storySection.lead} />
-          <div className="story-grid">
-            <Reveal delay={0.06} className="col-main">
-              <div className="story-text">
-                {storySection.paragraphs.map((p) => (
-                  <p key={p.slice(0, 24)}>{p}</p>
-                ))}
-                <p className="story-meta">{storySection.meta}</p>
+      {aboutSection.sections.map((section, index) => (
+        <section
+          className={`about-chapter${index % 2 === 1 ? ' is-flip' : ''}${section.shape === 'landscape' ? ' is-landscape' : ''}`}
+          key={section.title}
+        >
+          <SectionHead label={aboutSection.label} title={section.title} as={index === 0 ? 'h1' : 'h2'} />
+          <div className="about-chapter-grid">
+            <Reveal delay={0.06} className="about-chapter-copy">
+              <div className="about-text">
+                {section.blocks.map((block, blockIndex) => {
+                  if (block.type === 'buttons') {
+                    return (
+                      <div className="about-chapter-actions" key={`buttons-${blockIndex}`}>
+                        {block.items.map((item) => (
+                          <Link className="btn btn-ghost" to={item.to} key={item.to}>
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    );
+                  }
+                  return <p key={block.text.slice(0, 32)}>{block.text}</p>;
+                })}
               </div>
             </Reveal>
-            <Reveal delay={0.12} className="col-side">
-              <div className="story-photos">
-                {storySection.photos.map((ph) => (
-                  <figure className="story-photo" key={ph.src}>
-                    <img {...photoSources(ph.src)} sizes="(max-width: 880px) 92vw, 420px" alt={ph.alt} loading="lazy" decoding="async" />
-                  </figure>
-                ))}
-              </div>
+            <Reveal delay={0.12} className="about-chapter-photo">
+              <img
+                {...photoSources(section.photo)}
+                sizes={section.shape === 'landscape' ? '(max-width: 880px) 92vw, 520px' : '(max-width: 880px) 86vw, 380px'}
+                alt={section.photoAlt}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
             </Reveal>
           </div>
-        </div>
-      )}
+        </section>
+      ))}
+      <Reveal>
+        <p className="about-closing">
+          {aboutSection.closing.love}
+          <br />
+          {aboutSection.closing.name}
+        </p>
+      </Reveal>
     </div>
   );
 }

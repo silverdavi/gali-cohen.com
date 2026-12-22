@@ -595,6 +595,45 @@ collections:
                 fields:
                   - { label: "כותרת", name: label, widget: string }
                   - { label: "ערך", name: value, widget: string }
+              - label: "פרקי עמוד נעים להכיר"
+                name: sections
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "כותרת הפרק", name: title, widget: string }
+                  - { label: "תמונה", name: photo, widget: image }
+                  - { label: "תיאור התמונה (נגישות)", name: photoAlt, widget: string }
+                  - label: "צורת התמונה"
+                    name: shape
+                    widget: select
+                    options: ["portrait", "landscape"]
+                  - label: "תוכן הפרק"
+                    name: blocks
+                    widget: list
+                    types:
+                      - label: "פסקה"
+                        name: paragraph
+                        widget: object
+                        fields:
+                          - { label: "סוג", name: type, widget: hidden, default: paragraph }
+                          - { label: "טקסט", name: text, widget: text }
+                      - label: "כפתורים"
+                        name: buttons
+                        widget: object
+                        fields:
+                          - { label: "סוג", name: type, widget: hidden, default: buttons }
+                          - label: "כפתורים"
+                            name: items
+                            widget: list
+                            fields:
+                              - { label: "תווית", name: label, widget: string }
+                              - { label: "קישור", name: to, widget: string }
+              - label: "סיום העמוד"
+                name: closing
+                widget: object
+                fields:
+                  - { label: "שורה ראשונה", name: love, widget: string }
+                  - { label: "שם", name: name, widget: string }
           - label: "ההרצאה / הסיפור האישי (מוצג בעמוד עליי המלא)"
             name: storySection
             widget: object

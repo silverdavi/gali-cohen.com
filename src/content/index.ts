@@ -98,6 +98,18 @@ export type Content = {
     greeting?: string;
     paragraphs: string[];
     facts: { label: string; value: string }[];
+    /** Full /about page: four headed chapters, each with its own photo. */
+    sections: {
+      title: string;
+      photo: string;
+      photoAlt: string;
+      shape: 'portrait' | 'landscape';
+      blocks: (
+        | { type: 'paragraph'; text: string }
+        | { type: 'buttons'; items: { label: string; to: string }[] }
+      )[];
+    }[];
+    closing: { love: string; name: string };
   };
   storySection: {
     label: string;
