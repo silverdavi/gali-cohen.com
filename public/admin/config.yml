@@ -494,13 +494,15 @@ collections:
             fields:
               - { label: "בית", name: home, widget: string }
               - { label: "נעים להכיר", name: about, widget: string }
-              - { label: "תהליכים אישיים", name: services, widget: string }
+              - { label: "תהליכים אישיים (עמוד השירותים, לא בתפריט)", name: services, widget: string }
+              - { label: "תהליכי עומק לנשים", name: women, widget: string }
+              - { label: "תהליכי עומק לזוגות", name: couples, widget: string }
               - { label: "סדנאות", name: events, widget: string }
-              - { label: "ההרצאה", name: lectures, widget: string }
+              - { label: "הרצאות", name: lectures, widget: string }
               - { label: "המלצות", name: words, widget: string }
-              - { label: "פודקאסט", name: podcast, widget: string }
+              - { label: "פודקאסט ותוכן", name: podcast, widget: string }
               - { label: "בלוג ומאמרים", name: blog, widget: string }
-              - { label: "צור קשר (גם בתפריט וגם בקטע יצירת הקשר)", name: contact, widget: string }
+              - { label: "יצירת קשר", name: contact, widget: string }
               - { label: "חנות", name: shop, widget: string }
               - { label: "כפתור 'ליצירת קשר'", name: cta, widget: string }
               - { label: "כפתור פתיחת תפריט", name: menu, widget: string }

@@ -2299,6 +2299,14 @@ html.a11y-stop-motion *::after {
 .content-teaser-group { margin-top: var(--header-gap); }
 .content-teaser-group + .content-teaser-group { margin-top: var(--s-8); }
 .content-teaser-heading { font-family: var(--display); font-weight: 700; font-size: var(--fs-h3); color: var(--ink); margin: 0 0 var(--s-4); }
+.content-block { margin-top: var(--s-7); }
+.content-block-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  color: var(--ink);
+  margin: 0 0 var(--s-4);
+}
 .article-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: var(--s-3); }
 .episode-grid {
   display: grid;
@@ -2692,7 +2700,7 @@ html.a11y-stop-motion *::after {
   border-bottom: 1px solid var(--rule);
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(24px, 4.4vw, 32px);
+  font-size: clamp(20px, 5.2vw, 28px);
   line-height: 1.1;
   color: var(--ink);
   transition: color .25s ease, transform .35s cubic-bezier(0.22, 0.61, 0.36, 1), border-color .25s ease;
@@ -3129,8 +3137,11 @@ button.article {
     position: absolute;
     left: 50%;
     width: max-content;
+    max-width: min(72vw, 860px);
     transform: translateX(-50%);
+    gap: var(--s-4);
   }
+  .nav-label { font-size: 12px; letter-spacing: 0.01em; }
   .nav-burger { display: none; }
 
   /* desktop only - mobile keeps its own padding-bottom below the stacked
