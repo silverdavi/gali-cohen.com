@@ -1123,12 +1123,6 @@ video.band-photo { display: block; }
   line-height: var(--lh-lead);
   color: var(--ink);
 }
-.inline-link {
-  color: var(--accent-deep);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.inline-link:hover { color: var(--ink); }
 .workshop-quote {
   margin: var(--s-7) 0 0;
   padding: var(--s-5) 0 0;
