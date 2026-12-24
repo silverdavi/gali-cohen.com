@@ -13,6 +13,8 @@ export type ServiceTrack = {
   note: string;
   body: string;
   price: Price;
+  /** Exact price sentence. Empty when the calculated price should be shown. */
+  priceLabel: string;
   photo: string;
   photoAlt: string;
 };

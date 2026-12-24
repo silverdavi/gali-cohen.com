@@ -73,6 +73,7 @@ export function mapServiceTrack(t: RawServiceTrack): ServiceTrack {
     note: t.noteHe ?? '',
     body: t.bodyHe,
     price: mapPrice(t),
+    priceLabel: t.priceLabelHe?.trim() ?? '',
     photo: t.photo ?? '',
     photoAlt: t.photoAltHe ?? '',
   };

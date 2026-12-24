@@ -33,8 +33,8 @@ categories:
         priceUnit: hour
         photo: /photos/breath.webp
         photoAltHe: גלי מלווה אישה שוכבת במפגש נשימה ומגע, אור רך וכריות רקומות
-      - titleHe: תהליך עומק מובנה לנשים
-        noteHe: 10 מפגשים · 60 דקות למפגש
+      - titleHe: תהליך עומק מובנה - 10 מפגשים לנשים
+        noteHe: 60 דקות למפגש
         bodyHe: |-
           תהליך של עשרה מפגשים לנשים שרוצות לעבור מסע עקבי של חיבור לגוף, לנשימה, לעונג, לרגש ולמיניות. התהליך בנוי משלבים ברורים ותרגולים מעשיים, עם התאמה אישית לקצב ולצרכים שלך.
 
@@ -43,6 +43,7 @@ categories:
         price: 3500
         currency: ILS
         priceUnit: ten-sessions
+        priceLabelHe: 350 ₪ למפגש (3,500 ₪ לתהליך כולו)
         photo: /photos/women-10-sessions.webp
         photoAltHe: ידיים מונחות על סוודר סרוג בצבע שמנת
   - slug: couples-guidance
@@ -66,8 +67,8 @@ categories:
         priceUnit: hour-and-half
         photo: /photos/סדנאותזוגות.webp
         photoAltHe: משתתפות בתנועה חופשית על דק עץ בחוץ, ראש נשען לאחור
-      - titleHe: תהליך עומק מובנה לזוגות
-        noteHe: 10 מפגשים · 90 דקות למפגש
+      - titleHe: תהליך עומק מובנה - 10 מפגשים לזוגות
+        noteHe: 90 דקות למפגש
         bodyHe: |-
           תהליך של עשרה מפגשים לזוגות שרוצים לבנות בסיס יציב ועמוק יותר של תקשורת, קרבה, אינטימיות ומיניות. בכל מפגש עובדים עם כלים פרקטיים משיח רגשי קשוב, עבודת גוף, נשימה, תנועה וטנטרה - בהתאמה אישית למה שאתם פוגשים יחד.
 
@@ -76,5 +77,6 @@ categories:
         price: 5000
         currency: ILS
         priceUnit: ten-sessions
+        priceLabelHe: 500 ₪ למפגש של שעה וחצי (5,000 ₪ לתהליך כולו)
         photo: /photos/couples-10-sessions.webp
         photoAltHe: יד מונחת בעדינות על יד של בן או בת הזוג על בד בהיר

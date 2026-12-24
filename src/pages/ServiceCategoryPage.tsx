@@ -9,6 +9,18 @@ import { clipFor } from '../clips';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 import { NotFoundPage } from './NotFoundPage';
 
+function PriceText({ text, breakBeforeNote = false }: { text: string; breakBeforeNote?: boolean }) {
+  const at = text.indexOf(' (');
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      {breakBeforeNote ? <br /> : ' '}
+      ({text.slice(at + 2)}
+    </>
+  );
+}
+
 export function ServiceCategoryPage() {
   const { categorySlug } = useParams<{ categorySlug: string }>();
   const category = categorySlug ? getServiceCategoryBySlug(categorySlug) : undefined;
@@ -21,7 +33,7 @@ export function ServiceCategoryPage() {
   if (!category) return <NotFoundPage />;
 
   return (
-    <div className="container page">
+    <div className="container page guidance-page">
       <Breadcrumbs items={[{ label: category.title }]} />
       <SectionHead
         label={content.nav.services}
@@ -58,7 +70,9 @@ export function ServiceCategoryPage() {
                   <h3 className="practice-title">{track.title}</h3>
                   <p className="practice-body">{track.body}</p>
                   {track.price.type === 'fixed' && track.price.amount != null && (
-                    <p className={`practice-price${track.price.unit === 'ten-sessions' ? '' : ' practice-price-single'}${track.price.unit === 'hour-and-half' ? ' practice-price-long' : ''}`}>{formatPrice(track.price)}</p>
+                    <p className={`practice-price${track.price.unit === 'ten-sessions' ? ' practice-price-process' : ' practice-price-single'}`}>
+                      <PriceText text={track.priceLabel || formatPrice(track.price)} breakBeforeNote={track.price.unit === 'ten-sessions'} />
+                    </p>
                   )}
                 </div>
                 {track.photo && (

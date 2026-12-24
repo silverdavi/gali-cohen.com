@@ -24,6 +24,8 @@ export type RawServiceTrack = RawPrice & {
   titleHe: string;
   noteHe?: string;
   bodyHe: string;
+  /** Exact price sentence. When set, it replaces the calculated price string. */
+  priceLabelHe?: string;
   photo?: string;
   photoAltHe?: string;
 };

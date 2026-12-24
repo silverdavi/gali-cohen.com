@@ -1398,10 +1398,10 @@ video.band-photo { display: block; }
 .about-closing {
   margin: var(--s-7) 0 0;
   font-family: var(--hand);
-  font-size: calc(clamp(18px, 2.1vw, 22px) * var(--a11y-font-scale, 1));
+  font-size: calc(clamp(16px, 1.9vw, 19px) * var(--a11y-font-scale, 1));
   font-weight: 400;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--body);
 }
 .about-facts { border-top: 1px solid var(--rule); }
 .fact {
@@ -2998,11 +2998,19 @@ html.a11y-stop-motion *::after {
   font-size: var(--fs-h3);
   color: var(--accent-deep);
 }
+.guidance-page .practice-price {
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  color: var(--body);
+}
 @media (max-width: 880px) {
   .practice-price-single { text-align: center; }
-  /* The longer couples line needs room on the right so the floating
-     accessibility button cannot cover it. */
-  .practice-price-long { padding-inline-start: 56px; }
+  .guidance-page .practice-price-process {
+    text-align: center;
+    padding-inline: 36px;
+  }
 }
 
 .events-group {
@@ -3254,3 +3262,4 @@ button.article {
 .show-name {
   font-weight: 700;
 }
+.guidance-page .practice-price { font-weight: 400; }
