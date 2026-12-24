@@ -58,7 +58,7 @@ export function ServiceCategoryPage() {
                   <h3 className="practice-title">{track.title}</h3>
                   <p className="practice-body">{track.body}</p>
                   {track.price.type === 'fixed' && track.price.amount != null && (
-                    <p className="practice-price">{formatPrice(track.price)}</p>
+                    <p className={`practice-price${track.price.unit === 'ten-sessions' ? '' : ' practice-price-single'}${track.price.unit === 'hour-and-half' ? ' practice-price-long' : ''}`}>{formatPrice(track.price)}</p>
                   )}
                 </div>
                 {track.photo && (

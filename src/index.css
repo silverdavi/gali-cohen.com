@@ -2998,6 +2998,12 @@ html.a11y-stop-motion *::after {
   font-size: var(--fs-h3);
   color: var(--accent-deep);
 }
+@media (max-width: 880px) {
+  .practice-price-single { text-align: center; }
+  /* The longer couples line needs room on the right so the floating
+     accessibility button cannot cover it. */
+  .practice-price-long { padding-inline-start: 56px; }
+}
 
 .events-group {
   margin-top: var(--s-6);
