@@ -14,9 +14,9 @@ function TrackTitle({ title }: { title: string }) {
   if (at < 0) return title;
   return (
     <>
-      <span className="practice-title-part">{title.slice(0, at)}</span>
+      <span className="practice-title-part">{title.slice(0, at + 2)}</span>
       {' '}
-      <span className="practice-title-part">{title.slice(at + 1)}</span>
+      <span className="practice-title-part">{title.slice(at + 3)}</span>
     </>
   );
 }
