@@ -1402,9 +1402,7 @@ video.band-photo { display: block; }
   padding-inline: 2px;
 }
 .about-closing {
-  margin: var(--s-8) 0 0;
-  padding-top: var(--s-6);
-  border-top: 1px solid var(--rule);
+  margin: var(--s-7) 0 0;
   font-family: var(--hand);
   font-size: calc(clamp(18px, 2.1vw, 22px) * var(--a11y-font-scale, 1));
   font-weight: 400;
