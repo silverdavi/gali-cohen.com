@@ -24,6 +24,13 @@
   src: url('/fonts/heebo-hebrew.woff2') format('woff2');
   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
+@font-face {
+  font-family: 'Gveret Levin';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/gveret-levin-regular.woff2') format('woff2');
+}
 
 :root {
   /* text - dark warm charcoal-brown, never pure black. Contrast ratios below
@@ -63,6 +70,7 @@
 
   --sans:    'Heebo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --display: 'Heebo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --hand:    'Gveret Levin', 'Heebo', cursive;
 
   /* TYPE SCALE -----------------------------------------------------------------
      Two intentional scales, never mixed:
@@ -1011,6 +1019,10 @@ main { position: relative; z-index: 1; } /* content rides above the light field 
 
 /* --- Practices -------------------------------------------------------------- */
 .practices-list { margin-top: var(--header-gap); }
+.service-about-link {
+  margin: var(--s-4) 0 0;
+  text-align: center;
+}
 .practice {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1104,6 +1116,8 @@ video.band-photo { display: block; }
   color: var(--ink);
   margin: 0 0 var(--s-3);
 }
+/* Break only after the hyphen, so a phone wrap keeps "10 מפגשים …" together. */
+.practice-title-part { white-space: nowrap; }
 .about-greeting {
   margin: 0 0 var(--s-4);
   font-family: var(--display);
@@ -1111,12 +1125,6 @@ video.band-photo { display: block; }
   line-height: var(--lh-lead);
   color: var(--ink);
 }
-.inline-link {
-  color: var(--accent-deep);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.inline-link:hover { color: var(--ink); }
 .workshop-quote {
   margin: var(--s-7) 0 0;
   padding: var(--s-5) 0 0;
@@ -1390,13 +1398,12 @@ video.band-photo { display: block; }
   padding-inline: 2px;
 }
 .about-closing {
-  margin: var(--s-8) 0 0;
-  padding-top: var(--s-6);
-  border-top: 1px solid var(--rule);
-  font-family: var(--display);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
-  color: var(--ink);
+  margin: var(--s-5) 0 0;
+  font-family: var(--hand);
+  font-size: calc(clamp(16px, 1.9vw, 19px) * var(--a11y-font-scale, 1));
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--body);
 }
 .about-facts { border-top: 1px solid var(--rule); }
 .fact {
@@ -2993,6 +3000,20 @@ html.a11y-stop-motion *::after {
   font-size: var(--fs-h3);
   color: var(--accent-deep);
 }
+.guidance-page .practice-price {
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  color: var(--body);
+}
+@media (max-width: 880px) {
+  .practice-price-single { text-align: center; }
+  .guidance-page .practice-price-process {
+    text-align: center;
+    padding-inline: 36px;
+  }
+}
 
 .events-group {
   margin-top: var(--s-6);
@@ -3243,3 +3264,4 @@ button.article {
 .show-name {
   font-weight: 700;
 }
+.guidance-page .practice-price { font-weight: 400; }

@@ -5,7 +5,7 @@
 export type Heading = { label: string; title: string; sub: string; cta: string };
 
 export type PriceType = 'fixed' | 'contact';
-export type PriceUnit = 'session' | 'person' | 'package' | 'ten-sessions' | '';
+export type PriceUnit = 'session' | 'hour' | 'hour-and-half' | 'person' | 'package' | 'ten-sessions' | '';
 export type Price = { type: PriceType; amount: number | null; currency: 'ILS'; unit: PriceUnit };
 
 export type ServiceTrack = {
@@ -13,6 +13,8 @@ export type ServiceTrack = {
   note: string;
   body: string;
   price: Price;
+  /** Exact price sentence. Empty when the calculated price should be shown. */
+  priceLabel: string;
   photo: string;
   photoAlt: string;
 };

@@ -39,6 +39,7 @@ singletons:
           - { label: "תווית קטנה", name: labelHe, widget: string }
           - { label: "כותרת", name: titleHe, widget: string }
           - { label: "כותרת משנה", name: subHe, widget: string, required: false }
+      - { label: "קישור לעמוד נעים להכיר (בדפי הליווי)", name: aboutLinkHe, widget: string, required: false }
       - { label: "פסקאות פתיחה (מתחת לכותרת, לפני הכרטיסים)", name: introHe, widget: list, required: false, field: { label: פסקה, name: paragraph, widget: text } }
       - label: "קטגוריות"
         name: categories
@@ -77,9 +78,12 @@ singletons:
                 required: false
                 options:
                   - { label: "למפגש", value: session }
+                  - { label: "לשעה", value: hour }
+                  - { label: "למפגש של שעה וחצי", value: hour-and-half }
                   - { label: "לאדם", value: person }
                   - { label: "לחבילה", value: package }
                   - { label: "ל-10 מפגשים", value: ten-sessions }
+              - { label: "משפט מחיר מדויק (אופציונלי)", name: priceLabelHe, widget: string, required: false, hint: "אם מולא - מוצג כמו שהוא, בלי מחיר מחושב." }
               - { label: "תמונה (אופציונלי - ריק = תמונת הקטגוריה)", name: photo, widget: image, required: false }
               - { label: "תיאור התמונה (לנגישות)", name: photoAltHe, widget: string, required: false }
           - label: "התהליך - שלבים (אופציונלי)"

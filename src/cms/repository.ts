@@ -17,13 +17,15 @@ export type RawPrice = {
   priceType: 'fixed' | 'contact';
   price: number | null;
   currency?: 'ILS';
-  priceUnit?: 'session' | 'person' | 'package' | 'ten-sessions' | '';
+  priceUnit?: 'session' | 'hour' | 'hour-and-half' | 'person' | 'package' | 'ten-sessions' | '';
 };
 
 export type RawServiceTrack = RawPrice & {
   titleHe: string;
   noteHe?: string;
   bodyHe: string;
+  /** Exact price sentence. When set, it replaces the calculated price string. */
+  priceLabelHe?: string;
   photo?: string;
   photoAltHe?: string;
 };
@@ -44,7 +46,7 @@ export type RawServiceCategory = {
   processSteps?: RawProcessStep[];
 };
 
-export type RawServicesFile = { heading: RawHeading; introHe?: string[]; categories: RawServiceCategory[] };
+export type RawServicesFile = { heading: RawHeading; aboutLinkHe?: string; introHe?: string[]; categories: RawServiceCategory[] };
 
 export type RawFaqItem = { qHe: string; aHe: string };
 
