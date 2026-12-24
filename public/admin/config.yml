@@ -39,6 +39,7 @@ singletons:
           - { label: "תווית קטנה", name: labelHe, widget: string }
           - { label: "כותרת", name: titleHe, widget: string }
           - { label: "כותרת משנה", name: subHe, widget: string, required: false }
+      - { label: "קישור לעמוד נעים להכיר (בדפי הליווי)", name: aboutLinkHe, widget: string, required: false }
       - { label: "פסקאות פתיחה (מתחת לכותרת, לפני הכרטיסים)", name: introHe, widget: list, required: false, field: { label: פסקה, name: paragraph, widget: text } }
       - label: "קטגוריות"
         name: categories
@@ -77,6 +78,7 @@ singletons:
                 required: false
                 options:
                   - { label: "למפגש", value: session }
+                  - { label: "לשעה", value: hour }
                   - { label: "לאדם", value: person }
                   - { label: "לחבילה", value: package }
                   - { label: "ל-10 מפגשים", value: ten-sessions }

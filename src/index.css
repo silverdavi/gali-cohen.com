@@ -24,6 +24,13 @@
   src: url('/fonts/heebo-hebrew.woff2') format('woff2');
   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
+@font-face {
+  font-family: 'Gveret Levin';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/gveret-levin-regular.woff2') format('woff2');
+}
 
 :root {
   /* text - dark warm charcoal-brown, never pure black. Contrast ratios below
@@ -63,6 +70,7 @@
 
   --sans:    'Heebo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --display: 'Heebo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --hand:    'Gveret Levin', 'Heebo', cursive;
 
   /* TYPE SCALE -----------------------------------------------------------------
      Two intentional scales, never mixed:
@@ -1011,6 +1019,10 @@ main { position: relative; z-index: 1; } /* content rides above the light field 
 
 /* --- Practices -------------------------------------------------------------- */
 .practices-list { margin-top: var(--header-gap); }
+.service-about-link {
+  margin: var(--s-4) 0 0;
+  text-align: center;
+}
 .practice {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1393,9 +1405,10 @@ video.band-photo { display: block; }
   margin: var(--s-8) 0 0;
   padding-top: var(--s-6);
   border-top: 1px solid var(--rule);
-  font-family: var(--display);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  font-family: var(--hand);
+  font-size: calc(clamp(18px, 2.1vw, 22px) * var(--a11y-font-scale, 1));
+  font-weight: 400;
+  line-height: 1.45;
   color: var(--ink);
 }
 .about-facts { border-top: 1px solid var(--rule); }

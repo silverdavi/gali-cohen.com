@@ -5,7 +5,7 @@
 export type Heading = { label: string; title: string; sub: string; cta: string };
 
 export type PriceType = 'fixed' | 'contact';
-export type PriceUnit = 'session' | 'person' | 'package' | 'ten-sessions' | '';
+export type PriceUnit = 'session' | 'hour' | 'person' | 'package' | 'ten-sessions' | '';
 export type Price = { type: PriceType; amount: number | null; currency: 'ILS'; unit: PriceUnit };
 
 export type ServiceTrack = {

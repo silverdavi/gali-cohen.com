@@ -3,7 +3,7 @@ import { Reveal } from '../components/Reveal';
 import { SectionHead } from '../components/SectionHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Cinemagraph } from '../components/Cinemagraph';
-import { getServiceCategoryBySlug, formatPrice } from '../cms/queries';
+import { getServiceCategoryBySlug, formatPrice, servicesAboutLink } from '../cms/queries';
 import { LinkedPhrase } from '../components/LinkedPhrase';
 import { content } from '../content';
 import { clipFor } from '../clips';
@@ -36,6 +36,13 @@ export function ServiceCategoryPage() {
           />
         )}
       />
+      {(category.slug === 'individual-guidance-women' || category.slug === 'couples-guidance') && servicesAboutLink && (
+        <p className="service-about-link">
+          <Link className="about-chapter-link" to="/about">
+            {servicesAboutLink}
+          </Link>
+        </p>
+      )}
       {category.processSteps.length > 0 && (
         <div className="process-steps">
           {category.processSteps.map((step, i) => (

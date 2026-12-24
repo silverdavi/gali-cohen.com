@@ -22,6 +22,7 @@ export { isExternal } from './mappers';
 
 // --- headings ---------------------------------------------------------------
 export const servicesHeading = mapHeading(servicesRaw.heading);
+export const servicesAboutLink = (servicesRaw.aboutLinkHe ?? '').trim();
 export const workshopsHeading = mapHeading(workshopsRaw.heading);
 export const upcomingWorkshopsTitle = (workshopsRaw.upcomingTitleHe ?? '').trim();
 export const podcastHeading = mapHeading(podcastRaw.heading);

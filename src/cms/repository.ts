@@ -17,7 +17,7 @@ export type RawPrice = {
   priceType: 'fixed' | 'contact';
   price: number | null;
   currency?: 'ILS';
-  priceUnit?: 'session' | 'person' | 'package' | 'ten-sessions' | '';
+  priceUnit?: 'session' | 'hour' | 'person' | 'package' | 'ten-sessions' | '';
 };
 
 export type RawServiceTrack = RawPrice & {
@@ -44,7 +44,7 @@ export type RawServiceCategory = {
   processSteps?: RawProcessStep[];
 };
 
-export type RawServicesFile = { heading: RawHeading; introHe?: string[]; categories: RawServiceCategory[] };
+export type RawServicesFile = { heading: RawHeading; aboutLinkHe?: string; introHe?: string[]; categories: RawServiceCategory[] };
 
 export type RawFaqItem = { qHe: string; aHe: string };
 
