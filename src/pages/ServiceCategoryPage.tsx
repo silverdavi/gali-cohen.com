@@ -9,6 +9,18 @@ import { clipFor } from '../clips';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 import { NotFoundPage } from './NotFoundPage';
 
+function TrackTitle({ title }: { title: string }) {
+  const at = title.indexOf(' - ');
+  if (at < 0) return title;
+  return (
+    <>
+      <span className="practice-title-part">{title.slice(0, at)}</span>
+      {' '}
+      <span className="practice-title-part">{title.slice(at + 1)}</span>
+    </>
+  );
+}
+
 function PriceText({ text, breakBeforeNote = false }: { text: string; breakBeforeNote?: boolean }) {
   const at = text.indexOf(' (');
   if (at < 0) return text;
@@ -67,7 +79,7 @@ export function ServiceCategoryPage() {
               <article className="practice">
                 <div className="practice-main">
                   {track.note && <p className="practice-meta">{track.note}</p>}
-                  <h3 className="practice-title">{track.title}</h3>
+                  <h3 className="practice-title"><TrackTitle title={track.title} /></h3>
                   <p className="practice-body">{track.body}</p>
                   {track.price.type === 'fixed' && track.price.amount != null && (
                     <p className={`practice-price${track.price.unit === 'ten-sessions' ? ' practice-price-process' : ' practice-price-single'}`}>

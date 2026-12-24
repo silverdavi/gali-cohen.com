@@ -1116,6 +1116,8 @@ video.band-photo { display: block; }
   color: var(--ink);
   margin: 0 0 var(--s-3);
 }
+/* Break only between the two halves, so a phone wrap keeps "- 10 מפגשים …" together. */
+.practice-title-part { white-space: nowrap; }
 .about-greeting {
   margin: 0 0 var(--s-4);
   font-family: var(--display);
