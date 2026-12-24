@@ -79,6 +79,7 @@ singletons:
                 options:
                   - { label: "למפגש", value: session }
                   - { label: "לשעה", value: hour }
+                  - { label: "למפגש של שעה וחצי", value: hour-and-half }
                   - { label: "לאדם", value: person }
                   - { label: "לחבילה", value: package }
                   - { label: "ל-10 מפגשים", value: ten-sessions }

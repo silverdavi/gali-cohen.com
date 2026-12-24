@@ -17,7 +17,7 @@ export type RawPrice = {
   priceType: 'fixed' | 'contact';
   price: number | null;
   currency?: 'ILS';
-  priceUnit?: 'session' | 'hour' | 'person' | 'package' | 'ten-sessions' | '';
+  priceUnit?: 'session' | 'hour' | 'hour-and-half' | 'person' | 'package' | 'ten-sessions' | '';
 };
 
 export type RawServiceTrack = RawPrice & {

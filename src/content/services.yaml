@@ -63,7 +63,7 @@ categories:
         priceType: fixed
         price: 600
         currency: ILS
-        priceUnit: session
+        priceUnit: hour-and-half
         photo: /photos/סדנאותזוגות.webp
         photoAltHe: משתתפות בתנועה חופשית על דק עץ בחוץ, ראש נשען לאחור
       - titleHe: תהליך עומק מובנה לזוגות
